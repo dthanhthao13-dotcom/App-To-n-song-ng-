@@ -4368,56 +4368,71 @@ function capHas(heard,target){
   if(!w.length)return false;
   return w.every(x=>h.some(y=>y===x||(x.length>=5&&capLev(x,y)<=1)||(x.length>=4&&y.length>=4&&(y===x+"s"||x===y+"s"))));
 }
-function capJudge(q,alts,L,how){
+function capJudge(q,alts){
   let best=null;
   for(const a of alts){
-    let ok=false,chk=null,eng=false,miss="";
-    if(L===1){
+    let ok=false,eng=false;
+    if(q.kind==="vocab"){
       const en=capHas(a,q.t.en),vi=capHas(a,q.t.vi);
       ok=en||vi;eng=en;
-      if(!ok)miss=T("Chưa đúng. Hãy nói từ tiếng Anh.","Not quite. Say the English word.");
-    }else if(L===2){
-      ok=capHas(a,q.blank);eng=ok;
-      if(!ok)miss=T("Chưa đúng từ cần điền.","Not the missing word.");
     }else{
-      chk=wpCheck(q,a);ok=chk.pass&&chk.items[2][1];eng=ok;
-      if(!ok)miss=T("Chưa đủ: cần nêu phép tính, đáp án và viết thành câu.","Not enough: give the operation, the answer, and a full sentence.");
+      let x=String(a).toLowerCase();
+      if(x.split(/\s+/).length<=3)x=x.replace(/\b(to|too)\b/g,"two").replace(/\bfor\b/g,"four").replace(/\bate\b/g,"eight").replace(/\bwon\b/g,"one").replace(/\btree\b/g,"three");
+      ok=capNums(x,false).indexOf(q.c)>=0;eng=ok;
     }
-    if(ok)return{ok:true,eng:eng,text:a,chk:chk,miss:""};
-    if(!best)best={ok:false,eng:false,text:a,chk:chk,miss:miss};
+    if(ok)return{ok:true,eng:eng,text:a,chk:null,miss:""};
+    if(!best)best={ok:false,eng:false,text:a,chk:null,miss:q.kind==="vocab"?T("Chưa đúng. Hãy nói từ tiếng Anh.","Not quite. Say the English word."):T("Chưa đúng kết quả.","Not the right result.")};
   }
   return best||{ok:false,eng:false,text:"",chk:null,miss:""};
 }
 function capPool(G,lv){
   return allTerms().filter(t=>!t.custom&&(t.g===0||t.g===G||t.g2===G)&&(lv===1||canCloze(t)));
 }
-function capMake(lv){
-  const G=S.cap.grade,g=CG;
-  if(lv===3){const q=wpGen(G);q.lv=3;return q;}
-  const pl=capPool(G,lv),recent=g.recent||[];
-  let c=pl.filter(t=>recent.indexOf(t.id)<0);if(!c.length)c=pl;
-  const t=pick(c);g.recent=[t.id].concat(recent).slice(0,Math.max(0,Math.min(8,pl.length-2)));
-  if(lv===1)return{lv:1,kind:"vocab",t:t,en:t.en,vi:t.vi,model:t.ex||t.en};
-  const m=t.ex.match(new RegExp(reEsc(t.en)+"\\w*","i"));
-  return{lv:2,kind:"cloze",t:t,en:maskEx(t),vi:t.exVi,model:t.ex,blank:m?m[0]:t.en};
+const _CO=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],_CT=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function capNumEn(n){if(n<20)return _CO[n];if(n<100)return _CT[Math.floor(n/10)]+(n%10?" "+_CO[n%10]:"");if(n<1000)return _CO[Math.floor(n/100)]+" hundred"+(n%100?" "+capNumEn(n%100):"");return capNumEn(Math.floor(n/1000))+" thousand"+(n%1000?" "+capNumEn(n%1000):"");}
+function capCalc(G,t){
+  const R=ri;let op,a,b,c;
+  const ops=G===1?["+","-"]:G===2?(t>=1?["+","-","*"]:["+","-"]):["+","-","*","/"];
+  op=pick(ops);
+  const mx=G===1?(t<2?10:20):G===2?(t<2?20:100):G===3?(t<2?100:1000):G===4?(t<2?1000:10000):(t<2?10000:100000);
+  if(op==="+"){a=R(1,Math.max(1,mx-1));b=R(1,Math.max(1,mx-a));c=a+b;}
+  else if(op==="-"){a=R(2,mx);b=R(1,a-1);c=a-b;}
+  else if(op==="*"){
+    if(G===2){a=pick([2,3,4,5]);b=R(1,10);}
+    else if(G===3){a=R(2,9);b=R(2,t<2?9:10);}
+    else if(G===4){a=R(2,t<2?9:99);b=R(2,9);}
+    else{a=R(t<2?10:11,t<2?30:99);b=R(2,t<2?9:12);}
+    c=a*b;
+  }else{
+    if(G===3){b=R(2,9);c=R(2,t<2?9:10);}
+    else if(G===4){b=R(2,9);c=R(t<2?2:10,t<2?20:99);}
+    else{b=R(2,12);c=R(t<2?10:20,t<2?50:99);}
+    a=b*c;
+  }
+  const sym={"+":"+","-":"-","*":"×","/":":"}[op],w={"+":"plus","-":"minus","*":"times","/":"divided by"}[op];
+  return{kind:"calc",text:a+" "+sym+" "+b,c:c,op:op,en:a+" "+sym+" "+b,vi:"",model:capNumEn(a)+" "+w+" "+capNumEn(b)+" equals "+capNumEn(c)};
 }
-function capLvOf(p){return p<5?1:p<10?2:3;}
-const CAP_SECS={1:8,2:10,3:14};
+function capMake(){
+  const G=S.cap.grade,g=CG,tier=Math.min(4,Math.floor(g.pts/5));
+  if(Math.random()<.5)return capCalc(G,tier);
+  const pl=capPool(G,1).slice().sort((x,y)=>x.en.length-y.en.length),recent=g.recent||[];
+  const k=Math.max(5,Math.ceil(pl.length*Math.min(1,.4+.15*tier)));
+  let c=pl.slice(0,k).filter(t=>recent.indexOf(t.id)<0);if(!c.length)c=pl;
+  const t=pick(c);g.recent=[t.id].concat(recent).slice(0,Math.max(0,Math.min(8,k-2)));
+  return{kind:"vocab",t:t,en:t.en,vi:t.vi,model:t.ex||t.en};
+}
 function capBest(G){const o=store.get("cap",{});return +((o.g||{})[G])||0;}
 function capInit(){
-  CG={st:"run",speed:2.2,cnt:0,lives:3,ok:0,pts:0,maxLv:1,obs:null,dino:{y:0,vy:0,air:false,t:0},log:[],q:null,ans:null,flash:0,msg:"",heard:"",lis:false,typing:!SRC,wait:0,W:480,off:0,left:1,t0:1,fails:0,lastj:null,rec:capBest(S.cap.grade),
+  CG={st:"run",speed:2.2,cnt:0,lives:3,ok:0,pts:0,obs:null,dino:{y:0,vy:0,air:false,t:0},log:[],q:null,ans:null,flash:0,msg:"",heard:"",lis:false,typing:!SRC,wait:0,W:480,off:0,left:1,t0:1,fails:0,lastj:null,rec:capBest(S.cap.grade),
    clouds:Array.from({length:4},(_,i)=>({x:i*160+Math.random()*80,y:20+Math.random()*50})),
    peb:Array.from({length:40},()=>({x:Math.random()*1400,y:CAP_G+4+Math.random()*22,w:Math.random()<.3?6:3}))};
   capSpawn();
 }
-function capBest(L){const o=store.get("cap",{});const b=o.b||{};return +b[L]||0;}
 function capSpawn(){
   const g=CG,SP=capSprites(),spr=Math.random()<.4?SP.cb:SP.cs,n=Math.random()<.3?2:1;
-  const lv=capLvOf(g.pts),secs=CAP_SECS[lv],prev=g.maxLv;
-  g.maxLv=Math.max(g.maxLv,lv);
+  const secs=Math.max(3.5,5.5-.1*g.pts);
   g.obs={spr:spr,n:n,x:CAP_DX+54+g.speed*60*secs,y:CAP_G-spr.height+3,w:spr.width+(n-1)*(spr.width-3),h:spr.height-3};
-  g.q=capMake(lv);g.ans=null;g.heard="";g.lastj=null;g.fails=0;g.t0=secs;g.left=secs;
-  g.msg=lv>prev?T("Lên Mức "+lv+"!","Level "+lv+"!"):"";
+  g.q=capMake();g.ans=null;g.heard="";g.lastj=null;g.fails=0;g.t0=secs;g.left=secs;g.msg="";
 }
 function capResize(){
   if(!capCv)return;
@@ -4437,7 +4452,7 @@ function capNext(){
 function capContact(){
   const g=CG,q=g.q;
   if(capRec){try{capRec.abort();}catch(e){}capRec=null;g.lis=false;}
-  if(q&&g.ans!=="ok"){const j=g.lastj;g.log.push({q:q,lv:q.lv,heard:j?j.text:"",ok:false,eng:false,chk:j?j.chk:null,to:!j});}
+  if(q&&g.ans!=="ok"){const j=g.lastj;g.log.push({q:q,heard:j?j.text:"",ok:false,eng:false,to:!j});}
   g.lives--;g.flash=45;g.msg=T("Capybara va vào xương rồng.","The capybara bumped into the cactus.");
   capNext();
 }
@@ -4445,18 +4460,18 @@ function capEnd(){
   const g=CG,G=S.cap.grade;
   capHalt();
   const o=store.get("cap",{});o.plays=(o.plays||0)+1;o.g=o.g||{};const old=+o.g[G]||0;const nr=g.pts>old;if(nr)o.g[G]=g.pts;store.set("cap",o);touchDay();
-  S.cap={state:"sum",grade:G,res:{ok:g.ok,pts:g.pts,rec:Math.max(old,g.pts),newRec:nr&&g.pts>0,maxLv:g.maxLv,log:g.log}};
+  S.cap={state:"sum",grade:G,res:{ok:g.ok,pts:g.pts,rec:Math.max(old,g.pts),newRec:nr&&g.pts>0,log:g.log}};
   render();window.scrollTo(0,0);
 }
 function capHalt(){cancelAnimationFrame(capRaf);capRaf=0;if(capRec){try{capRec.abort();}catch(e){}capRec=null;}}
 function capStop(){capHalt();CG=null;S.cap=null;}
 function capAnswer(alts,how){
-  const g=CG,q=g.q,L=q.lv,j=capJudge(q,alts,L,how);
+  const g=CG,q=g.q,j=capJudge(q,alts);
   g.heard=j.text;g.lis=false;
   if(j.ok){
-    g.log.push({q:q,lv:L,heard:j.text,ok:true,eng:j.eng,chk:j.chk});
+    g.log.push({q:q,heard:j.text,ok:true,eng:j.eng});
     g.ok++;if(j.eng)g.pts++;g.ans="ok";
-    g.msg=L===1&&!j.eng?T("Đúng rồi, qua màn! Nói tiếng Anh mới được điểm.","Correct, you pass! Say it in English to score."):T("Đúng rồi! +1 điểm","Correct! +1");
+    g.msg=q.kind==="vocab"&&!j.eng?T("Đúng rồi, qua màn! Nói tiếng Anh mới được điểm.","Correct, you pass! Say it in English to score."):T("Đúng rồi! +1 điểm","Correct! +1");
   }else{g.lastj=j;g.msg=(j.miss||T("Chưa đúng.","Not quite."))+" "+T("Thử lại nhé!","Try again!");}
   capUI();
 }
@@ -4485,7 +4500,7 @@ function capMic(how){
     g.heard="";
     if(err==="not-allowed"||err==="service-not-allowed"){g.typing=true;g.msg=T("Chưa cho phép dùng micro. Hãy gõ đáp án.","Microphone not allowed. Please type.");}
     else if(err==="network"){g.typing=true;g.msg=T("Ghi âm cần có mạng. Hãy gõ đáp án.","Recording needs internet. Please type.");}
-    else{g.fails=(g.fails||0)+1;if(g.fails>=(g.q&&g.q.lv===1?1:2))g.typing=true;g.msg=T("Không nghe rõ. Bấm micro nói lại, hoặc gõ đáp án.","Could not hear. Tap the mic again, or type.");}
+    else{g.fails=(g.fails||0)+1;if(g.fails>=(g.q&&g.q.kind==="vocab"?1:2))g.typing=true;g.msg=T("Không nghe rõ. Bấm micro nói lại, hoặc gõ đáp án.","Could not hear. Tap the mic again, or type.");}
     capUI();
   };
   r.__fin=finish;
@@ -4498,10 +4513,10 @@ function capMic(how){
 function capUI(){
   const g=CG;if(!g||!S.cap)return;
   const q=$("#capq"),fb=$("#capfb"),mic=$("#capmic"),ty=$("#capty");if(!q)return;
-  const Q=g.q,L=Q?Q.lv:1,act=g.st==="run"&&Q&&g.ans!=="ok";
+  const Q=g.q,act=g.st==="run"&&Q&&g.ans!=="ok";
   if(Q&&g.st==="run"){
-    const hint=L===1?T("Nói từ này bằng tiếng Anh.","Say this word in English."):L===2?T("Nói từ còn thiếu bằng tiếng Anh.","Say the missing word in English."):T("Nói đáp án và giải thích bằng tiếng Anh. Ví dụ: ","Say the answer and explain in English. Example: ")+WP_FR[Q.op];
-    q.innerHTML='<span class="sub"><b>'+T("Mức ","Level ")+L+'</b> · '+esc(hint)+'</span><b class="capq-t">'+esc(L===1?Q.vi:Q.en)+'</b>'+(L>1?'<span>'+sayBtn(Q.en)+'</span>':'');
+    const hint=Q.kind==="vocab"?T("Nói từ này bằng tiếng Anh.","Say this word in English."):T("Đọc kết quả bằng tiếng Anh.","Say the result in English.");
+    q.innerHTML='<span class="sub">'+esc(hint)+'</span><b class="capq-t">'+esc(Q.kind==="vocab"?Q.vi:Q.text+" = ?")+'</b>';
   }else q.innerHTML='<span class="sub">'+(g.st==="over"?T("Hết mạng!","Out of lives!"):T("Capybara đang chạy…","The capybara is running…"))+'</span>';
   fb.textContent=g.msg||"";
   mic.disabled=!act;mic.innerHTML=ic("mic")+" "+(g.lis?T("Đang nghe… bấm để dừng","Listening… tap to stop"):T("Nói đáp án","Say the answer"));
@@ -4547,7 +4562,6 @@ function capDraw(){
   c.fillStyle="#1f3d2b";c.textBaseline="top";c.font='700 14px "Baloo 2",sans-serif';
   c.textAlign="left";c.fillText("♥".repeat(Math.max(0,g.lives))+"♡".repeat(Math.max(0,3-g.lives)),12,10);
   c.textAlign="right";c.fillText(T("Điểm ","Score ")+g.pts+(g.rec?T(" · Kỉ lục "," · Best ")+Math.max(g.rec,g.pts):""),W-12,10);
-  c.textAlign="left";c.font='700 12px "Baloo 2",sans-serif';c.fillText(T("Mức ","Level ")+capLvOf(g.pts),12,28);
   if(g.q&&g.st==="run"&&g.ans!=="ok"){const f=Math.max(0,Math.min(1,g.left/g.t0));c.fillStyle="rgba(31,61,43,.18)";c.fillRect(0,H-6,W,6);c.fillStyle=f<.25?"#d9482b":"#3f9b5a";c.fillRect(0,H-6,W*f,6);}
 }
 function capLoop(t){
@@ -4579,18 +4593,14 @@ function capView(){
      +'<div class="btns"><button id="capmic" class="btn pri" data-a="capmic" style="flex:2;min-height:56px;white-space:nowrap"></button><button class="btn" data-a="gquit">'+T("Thoát","Exit")+'</button></div></section></div>';
   }
   const r=c.res;
-  const l1=r.log.filter(x=>x.lv===1),miss1=l1.filter(x=>!(x.ok&&x.eng));
-  let h='<div class="stack"><h1>'+T("Hết mạng","Out of lives")+'</h1><div class="card" style="text-align:center;padding:20px"><span class="sub">'+T("Điểm","Score")+'</span><b class="num" style="display:block;font-size:2.4rem;font-family:var(--f-d)">'+r.pts+'</b><span class="sub">'+T("Lớp ","Grade ")+G+' · '+T("Mức cao nhất ","Top level ")+r.maxLv+' · '+T("Qua màn ","Passed ")+r.ok+' · '+T("Kỉ lục ","Record ")+r.rec+'</span>'+(r.newRec?'<b style="color:var(--good)">'+T("Kỉ lục mới!","New record!")+'</b>':'')+'</div>';
+  const miss1=r.log.filter(x=>x.q.kind==="vocab"&&!(x.ok&&x.eng));
+  let h='<div class="stack"><h1>'+T("Hết mạng","Out of lives")+'</h1><div class="card" style="text-align:center;padding:20px"><span class="sub">'+T("Điểm","Score")+'</span><b class="num" style="display:block;font-size:2.4rem;font-family:var(--f-d)">'+r.pts+'</b><span class="sub">'+T("Lớp ","Grade ")+G+' · '+T("Qua màn ","Passed ")+r.ok+' · '+T("Kỉ lục ","Record ")+r.rec+'</span>'+(r.newRec?'<b style="color:var(--good)">'+T("Kỉ lục mới!","New record!")+'</b>':'')+'</div>';
   if(miss1.length){
     const seen={};
-    h+='<section class="card stack"><h3 style="font-size:1.05rem;margin:0">'+T("Từ vựng cần nhớ (Mức 1)","Words to remember (Level 1)")+'</h3><ul class="tlist">'+miss1.filter(x=>!seen[x.q.t.id]&&(seen[x.q.t.id]=1)).map(x=>'<li><span><b>'+esc(x.q.t.en)+'</b> = '+esc(x.q.t.vi)+'</span>'+sayBtn(x.q.t.en)+'</li>').join("")+'</ul></section>';
+    h+='<section class="card stack"><h3 style="font-size:1.05rem;margin:0">'+T("Từ vựng cần nhớ","Words to remember")+'</h3><ul class="tlist">'+miss1.filter(x=>!seen[x.q.t.id]&&(seen[x.q.t.id]=1)).map(x=>'<li><span><b>'+esc(x.q.t.en)+'</b> = '+esc(x.q.t.vi)+'</span>'+sayBtn(x.q.t.en)+'</li>').join("")+'</ul></section>';
   }
-  h+='<section class="stack">'+r.log.map((x,i)=>{
-    const q=x.q;
-    return '<article class="card stack" style="gap:6px"><div class="row"><b>'+(i+1)+'. '+(x.ok?"✓ ":"✗ ")+esc(q.en)+'</b>'+sayBtn(q.en)+'</div><p class="vi" style="margin:0">'+esc(q.vi)+'</p>'
-     +'<p class="sub" style="margin:0">'+T("Mức ","Level ")+x.lv+' · '+(x.to?T("Hết giờ, chưa trả lời.","Time ran out."):T("Em nói: ","You said: ")+'“'+esc(x.heard||"…")+'”')+(x.lv===1&&x.ok?(x.eng?" · "+T("+1 điểm","+1"):" · "+T("tiếng Việt, không điểm","Vietnamese, no point")):'')+'</p>'
-     +(x.lv===3&&x.chk?'<ul class="tlist">'+x.chk.items.map(it=>'<li><span>'+it[0]+'</span><b>'+(it[1]?"✓":"✗")+'</b></li>').join("")+'</ul>':'')
-     +'<p style="margin:0">'+T("Mẫu: ","Model: ")+'<b>'+esc(q.model)+'</b> '+sayBtn(q.model)+'</p></article>';}).join("")+'</section>';
+  const wrong=r.log.filter(x=>!x.ok&&x.q.kind==="calc");
+  if(wrong.length)h+='<section class="card stack"><h3 style="font-size:1.05rem;margin:0">'+T("Phép tính cần nhớ","Sums to remember")+'</h3><ul class="tlist">'+wrong.map(x=>'<li><span><b>'+esc(x.q.text)+' = '+x.q.c+'</b></span>'+sayBtn(x.q.model)+'</li>').join("")+'</ul></section>';
   return h+'<div class="btns"><button class="btn pri" data-a="capstart">'+ic("reset")+' '+T("Chơi lại","Play again")+'</button><button class="btn" data-a="capsetup">'+T("Chọn lớp khác","Change grade")+'</button><button class="btn" data-a="gquit">'+T("Thoát","Exit")+'</button></div></div>';
 }
 /* ================= CỜ XÚC XẮC (BOARD GAME) ================= */
