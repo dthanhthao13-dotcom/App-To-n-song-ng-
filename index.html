@@ -205,6 +205,10 @@ h3.term{font-size:1.3rem}
 .prompt .big{font-family:var(--f-d);font-weight:700;font-size:clamp(1.7rem,7vw,2.4rem);overflow-wrap:anywhere}
 .prompt .sym{font-size:clamp(1.7rem,7vw,2.4rem)}
 .type-in{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:1.1rem}
+.stlv{display:block;font-size:.72rem;font-weight:600;opacity:.75}
+.btn.anx-on{position:relative;overflow:hidden}
+.btn.anx-on::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.65);transform-origin:left;animation:anx 5s linear forwards}
+@keyframes anx{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .cap-box{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#cfeee6}
 #capcv{display:block;width:100%;height:clamp(170px,34vw,260px);image-rendering:pixelated}
 .cap-q{display:flex;flex-direction:column;gap:10px}
@@ -2108,7 +2112,7 @@ function segHTML(){
   return '<div class="seg" role="group" aria-label="'+T("Mức giàn giáo","Scaffold level")+'">'+[1,2,3].map(l=>'<button style="--lc:'+LV[l].c+'" data-a="level" data-v="'+l+'" aria-pressed="'+(S.level===l?"true":"false")+'"><span>'+T("Mức ","Level ")+l+'</span><b>'+lvN(l)+'</b></button>').join("")+'</div><p class="lvdesc">'+LV[S.level].d[S.lang==="vi"?0:1]+'</p>';
 }
 function ctxBar(){
-  const noLv=S.view==="look"||S.view==="inter"||S.view==="lessons";
+  const noLv=S.view==="look"||S.view==="inter"||S.view==="lessons"||S.view==="study";
   const showGrade=!["inter","mine"].includes(S.view);
   return '<div class="ctx">'+(showGrade?gradeChips():'')+(noLv?'':segHTML())+'</div>';
 }
@@ -4039,7 +4043,24 @@ function nextItem(prev){
   while(prev&&t.id===prev&&src.length>1&&tries<6){t=pick(src);tries++;}
   return t;
 }
+const ST_QLV=[1,1,2,2,3];
+/* Tự học: mỗi bước một mức. Bước 1 = Mức 1, bước 2 = Mức 2, bước 4 = Mức 3, bước 3 = 2 câu Mức 1, 2 câu Mức 2, 1 câu Mức 3 */
+function stDispLv(){
+  const st=S.st;if(!st)return 1;
+  if(st.step===0)return 1;if(st.step===1)return 2;if(st.step===3)return 3;
+  if(S.qs&&S.qs.k==="study"&&!S.qs.done){if(S.qz&&S.qz.cur&&S.qz.cur.lv)return S.qz.cur.lv;return ST_QLV[Math.min(4,S.qs.n)];}
+  return 1;
+}
 function newQuiz(){
+  if(S.qs&&S.qs.k==="study"&&!S.qs.done){
+    const prev=S.level,lv=ST_QLV[Math.min(4,S.qs.n)];
+    S.level=lv;try{newQuiz0();}finally{S.level=prev;}
+    if(S.qz.cur)S.qz.cur.lv=lv;
+    return;
+  }
+  newQuiz0();
+}
+function newQuiz0(){
   const L=S.level;
   if(S.qz.n%3===1){const mq=mqGen();if(mq){S.qz.cur={mq:1,item:{id:"mq",en:mq.ans},mode:"mq",opts:mq.opts,idx:mq.idx,picked:null,g:mq.g};return;}}
   if(S.qz.n%3===2){
@@ -4285,7 +4306,7 @@ function playView(){
     const c=(k,t,d,i)=>'<button class="card feat" style="--c:'+(k==="v"?"var(--pen)":"var(--g3)")+'" data-a="gstart" data-v="'+k+'"><span class="tile">'+ic(i)+'</span><h3>'+t+'</h3><p>'+d+'</p><p class="num" style="margin-top:2px">'+T("Điểm cao nhất: ","Best: ")+'<b style="color:var(--ink)">'+S.best[k]+'</b></p></button>';
     return '<div class="stack">'+h1m(T("Trò chơi","Games"),"rabbit")+''
      +'<div class="card"><p class="stats">'+T("Phạm vi: ","Scope: ")+'<b>'+(S.grade?T("Lớp "+S.grade,"Grade "+S.grade):T("Tất cả các lớp","All grades"))+'</b><span>'+T("Mức ","Level ")+'<b>'+S.level+' · '+lvN(S.level)+'</b></span><span>'+T("Thời gian mỗi câu: ","Time per question: ")+'<b>'+[0,24,20,16][S.level]+' s</b></span></p></div>'
-     +'<div class="grid">'+c("v",T("Gameshow từ vựng","Vocabulary gameshow"),T("Nghĩa, điền từ, cách đọc ký hiệu, nghe và chọn.","Meaning, fill the blank, reading symbols, listening."),"trophy")+'<button class="card feat" style="--c:var(--g4)" data-a="capsetup"><span class="tile">'+ic("mic")+'</span><h3>'+T("Capybara chạy","Capybara run")+'</h3><p>'+T("Trả lời câu hỏi Toán bằng giọng nói để capybara nhảy qua xương rồng. Có 3 mức.","Answer maths questions aloud so the capybara can jump the cactus. 3 levels.")+'</p></button><button class="card feat" style="--c:var(--g1)" data-a="bsetup"><span class="tile">'+ic("trophy")+'</span><h3>'+T("Cờ xúc xắc","Dice board game")+'</h3><p>'+T("Tung xúc xắc đi trên bản đồ, đến ô nào trả lời câu hỏi ô đó. Chơi theo đội trên một màn hình.","Roll the dice and move along the map. Answer the question on your square. Play in teams on one screen.")+'</p></button>'+c("m",T("Toán bằng tiếng Anh","Maths in English"),T("Nghe hoặc đọc câu hỏi Toán bằng tiếng Anh rồi chọn đáp số.","Hear or read a maths question in English, pick the answer."),"sigma")+'</div></div>';
+     +'<div class="grid">'+c("v",T("Gameshow từ vựng","Vocabulary gameshow"),T("Nghĩa, điền từ, cách đọc ký hiệu, nghe và chọn.","Meaning, fill the blank, reading symbols, listening."),"trophy")+'<button class="card feat" style="--c:var(--g4)" data-a="capsetup"><span class="tile">'+ic("mic")+'</span><h3>'+T("Capybara chạy","Capybara run")+'</h3><p>'+T("Nói từ vựng và kết quả phép tính bằng tiếng Anh để capybara nhảy qua xương rồng.","Say words and sums in English so the capybara can jump the cactus.")+'</p></button>'+'</div></div>';
   }
   if(g.state==="end"){
     const pct=Math.round(g.correct/10*100);
@@ -4571,6 +4592,15 @@ function capLoop(t){
   capUpdate(dt);if(CG)capDraw();
   capRaf=requestAnimationFrame(capLoop);
 }
+let anxT=0;
+/* sau khi trả lời (đúng hay sai), 5 giây tự sang câu kế; câu cuối thì không tự chuyển */
+function autoNext(){
+  clearTimeout(anxT);anxT=0;
+  const b=document.querySelector('#app [data-a="qznext"],#app [data-a="gnext"]');
+  if(!b||/Xem kết quả|See result/.test(b.textContent))return;
+  b.classList.add("anx-on");
+  anxT=setTimeout(()=>{anxT=0;if(document.body.contains(b))b.click();},5000);
+}
 function capMount(){
   if(!(S.view==="play"&&S.cap&&S.cap.state==="play"&&CG))return;
   const cv=$("#capcv");if(!cv)return;
@@ -4756,8 +4786,8 @@ function bgView(b){
 
 /* ================= KHO CỦA TÔI ================= */
 function mine(){
-  const tab=S.mine;
-  const tabs='<div class="chips">'+chip("mtab","pg",T("Tiến độ","Progress"),tab==="pg")+chip("mtab","sv",T("Đã lưu","Saved"),tab==="sv")+chip("mtab","cu",T("Từ riêng","My terms"),tab==="cu")+chip("mtab","set",T("Cài đặt","Settings"),tab==="set")+'</div>';
+  const tab=S.mine==="cu"?"pg":S.mine;
+  const tabs='<div class="chips">'+chip("mtab","pg",T("Tiến độ","Progress"),tab==="pg")+chip("mtab","sv",T("Đã lưu","Saved"),tab==="sv")+chip("mtab","set",T("Cài đặt","Settings"),tab==="set")+'</div>';
   let body="";
   if(tab==="sv"){
     const ids=Object.keys(S.favs);
@@ -4903,7 +4933,7 @@ function qsHTML(){
      +'<p>'+(p>=.8?T("Rất tốt!","Great!"):p>=.5?T("Khá tốt. Làm lại để nhớ chắc hơn.","Good. Try again to remember better."):T("Cần luyện thêm. Làm lại nhé.","Needs more practice. Try again."))+'</p>'
      +'<div class="btns"><button class="btn" data-a="qstart" data-v="'+q.k+'">'+T("Làm lại","Again")+'</button>'+(q.k==="study"?'<button class="btn pri" data-a="stnext">'+T("Tiếp: nói một câu","Next: say one")+ic("right")+'</button>':'')+'</div></section>';
   }
-  return '<div class="progress" aria-hidden="true"><i style="width:'+Math.round(q.n/q.lim*100)+'%"></i></div><p class="sub num" style="margin:0">'+T("Câu ","Question ")+Math.min(q.n+1,q.lim)+' / '+q.lim+'</p>'+qzHTML();
+  return '<div class="progress" aria-hidden="true"><i style="width:'+Math.round(q.n/q.lim*100)+'%"></i></div><p class="sub num" style="margin:0">'+T("Câu ","Question ")+Math.min(q.n+1,q.lim)+' / '+q.lim+(q.k==="study"?' '+T("(Mức "+S.level+")","(Level "+S.level+")"):"")+'</p>'+qzHTML();
 }
 function stWords(){
   const g=S.grade;
@@ -4914,14 +4944,14 @@ function stWords(){
 function studyView(){
   if(!S.st)S.st={step:0,ids:stWords()};
   const st=S.st,L=S.level;
-  const names=[T("Từ mới","New words"),T("Nghe ví dụ","Listen"),T("5 câu hỏi","5 questions"),T("Nói một câu","Say one")];
+  const names=[T("Từ mới","New words"),T("Nghe ví dụ","Listen"),T("5 câu hỏi","5 questions"),T("Nói một câu","Say one")],nlv=[T("(Mức 1)","(Level 1)"),T("(Mức 2)","(Level 2)"),T("(Mức 1–3)","(Levels 1–3)"),T("(Mức 3)","(Level 3)")];
   const ts=st.ids.map(termById).filter(Boolean);
   let h='<div class="stack">'+h1m(T("Tự học 10 phút","10-minute lesson"),"rabbit");
   if(st.step>=4){
     return h+'<section class="card sticker stack" style="text-align:center"><h2>'+T("Xong bài rồi!","Lesson done!")+'</h2><p>'+T("Em đã học 5 từ mới, nghe ví dụ, trả lời câu hỏi và nói một câu.","You learned 5 new words, heard examples, answered questions and said a sentence.")+'</p>'
      +'<div class="btns"><button class="btn" data-a="stnew">'+T("Bài mới","New lesson")+'</button><button class="btn pri" data-a="nav" data-v="prac">'+T("Luyện thêm","Practise more")+ic("right")+'</button></div></section></div>';
   }
-  h+='<ol class="stepbar">'+names.map((x,i)=>'<li'+(i===st.step?' aria-current="step"':'')+(i<st.step?' class="done"':'')+'><span>'+(i+1)+'</span>'+x+'</li>').join("")+'</ol>';
+  h+='<ol class="stepbar">'+names.map((x,i)=>'<li'+(i===st.step?' aria-current="step"':'')+(i<st.step?' class="done"':'')+'><span>'+(i+1)+'</span>'+x+'<small class="stlv">'+nlv[i]+'</small></li>').join("")+'</ol>';
   if(!ts.length)return h+'<div class="card empty">'+T("Chưa có từ để học ở lớp này.","No words to learn for this grade.")+'</div></div>';
   const next=lab=>'<button class="btn pri" data-a="stnext">'+lab+ic("right")+'</button>';
   const show=(id,txt)=>S.rev["st"+id]?'<p class="vi" style="margin:0">'+esc(txt)+'</p>':'<button class="btn mini" data-a="rv" data-v="st'+id+'" data-full="1">'+T("Xem nghĩa","Show meaning")+'</button>';
@@ -4981,11 +5011,12 @@ function viewHTML(){
 function render(){
   try{document.body.classList.add("bgi");}catch(e){}
   document.documentElement.lang=S.lang==="vi"?"vi":"en";
-  const realLv=S.level;if(S.view==="look"||S.view==="inter"||S.view==="lessons")S.level=1;
+  const realLv=S.level;if(S.view==="look"||S.view==="inter"||S.view==="lessons")S.level=1;else if(S.view==="study")S.level=stDispLv();
   document.documentElement.setAttribute("data-role",S.role);
   const showCtx=!["home","mine","feat"].includes(S.view)&&!(S.view==="play"&&S.cap);const bgWide=S.view==="play"&&S.bg&&S.bg.state!=="setup";
   $("#app").innerHTML=topbar()+'<div class="shell'+(bgWide?" wide":"")+(S.view==="home"||S.view==="feat"||(S.view==="inter"&&!S.iq.trim()&&!itCurCat())?" wideh":"")+'">'+(bgWide?'':subnav())+(showCtx&&!bgWide?ctxBar():'')+'<main id="main">'+viewHTML()+'</main></div>'+tabbar()+drawer()+presHTML()+spHTML();
   S.level=realLv;
+  autoNext();
   capMount();
   try{document.body.style.overflow=(S.pres||S.drawer||S.sp)?"hidden":"";}catch(e){}
   if(S.view==="prac"&&S.pmode==="type"&&S.ty.cur&&!S.ty.res){const el=$("#tyin");if(el)el.focus();}
