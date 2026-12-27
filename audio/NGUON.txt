@@ -1,0 +1,4 @@
+Giọng tổng hợp bằng máy, không phải người thật đọc.
+Tiếng Anh: Kokoro-82M (Apache-2.0), giọng af_heart và am_michael.
+Tiếng Việt ("yến", "tạ", "số dư", "quang hợp", "đoạn văn", "bộ phận của cây"): Piper vi_VN-vais1000,
+dữ liệu VAIS-1000 Vietnamese Speech Synthesis Corpus (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); đã cắt ghép, giọng nam là bản hạ cao độ.
