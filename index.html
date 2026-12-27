@@ -4800,7 +4800,7 @@ function capMic(how){
   if(capRec){const r0=capRec;try{r0.stop();}catch(e){}setTimeout(()=>{if(capRec===r0&&r0.__fin)r0.__fin();},1500);return;}
   if(!SRC){g.typing=true;capUI();return;}
   vStop();
-  const r=new SRC(),q0=g.q;let fin=[],interim="",err="",done=false,tm=0;
+  const r=new SRC(),q0=g.q;let fin=[],interim="",err="",done=false,tm=0,on=false;
   how=how||"en";
   r.lang=how==="vi"?"vi-VN":(S.nsty==="us"?"en-US":"en-GB");r.interimResults=true;r.continuous=false;r.maxAlternatives=3;
   r.onresult=e=>{
@@ -4810,6 +4810,8 @@ function capMic(how){
     const h=fin.length?fin[0]:interim;g.heard=h;const f=$("#capfb");if(f&&h)f.textContent=T("Đang nghe: ","Hearing: ")+"“"+h+"”";
   };
   r.onerror=e=>{err=e.error||"error";};
+  const limit=ms=>{clearTimeout(tm);tm=setTimeout(()=>{try{r.stop();}catch(e){}setTimeout(finish,3000);},ms);};
+  r.onstart=()=>{if(done||on)return;on=true;limit(9000);if(CG===g&&g.lis){g.msg="";capUI();}};
   const finish=()=>{
     if(done)return;done=true;clearTimeout(tm);
     if(capRec===r)capRec=null;g.lis=false;
@@ -4818,8 +4820,9 @@ function capMic(how){
     const heard=fin.length?fin:(interim?[interim]:[]);
     if(heard.length){capAnswer(heard,how);return;}
     g.heard="";
-    if(err==="not-allowed"||err==="service-not-allowed"){g.typing=true;g.msg=T("Chưa cho phép dùng micro. Hãy gõ đáp án.","Microphone not allowed. Please type.");}
-    else if(err==="network"){g.typing=true;g.msg=T("Ghi âm cần có mạng. Hãy gõ đáp án.","Recording needs internet. Please type.");}
+    if(err==="not-allowed"||err==="service-not-allowed"){g.typing=true;g.msg=T("Micro đang bị chặn. Bấm biểu tượng bên trái địa chỉ trang, bật Micro rồi tải lại trang. Hoặc gõ đáp án.","The microphone is blocked. Click the icon left of the address, turn on Microphone and reload. Or type.");}
+    else if(err==="audio-capture"){g.typing=true;g.msg=T("Máy không tìm thấy micro. Hãy cắm tai nghe có micro, hoặc gõ đáp án.","No microphone found. Plug in a headset with a mic, or type.");}
+    else if(err==="network"){g.typing=true;g.msg=T("Không nối được dịch vụ nhận giọng nói. Kiểm tra mạng, thử trình duyệt Chrome, hoặc gõ đáp án.","Could not reach the speech service. Check the internet, try Chrome, or type.");}
     else{g.fails=(g.fails||0)+1;if(g.fails>=(g.q&&g.q.kind==="vocab"?1:2))g.typing=true;g.msg=T("Không nghe rõ. Bấm micro nói lại, hoặc gõ đáp án.","Could not hear. Tap the mic again, or type.");}
     capUI();
   };
@@ -4827,7 +4830,10 @@ function capMic(how){
   r.onend=finish;
   g.lis=true;g.msg="";capRec=r;
   try{r.start();}catch(e){capRec=null;g.lis=false;g.typing=true;g.msg=T("Không bật được micro. Hãy gõ đáp án.","Could not start the mic. Please type.");}
-  tm=setTimeout(()=>{try{r.stop();}catch(e){}setTimeout(finish,1500);},9000);
+  if(!done&&capRec===r){
+    limit(60000);
+    setTimeout(()=>{if(!on&&!done&&CG===g&&g.lis){g.msg=T("Trình duyệt đang hỏi quyền dùng micro. Hãy bấm Cho phép (Allow).","The browser is asking to use the microphone. Choose Allow.");capUI();}},800);
+  }
   capUI();
 }
 function capUI(){
@@ -4843,10 +4849,11 @@ function capUI(){
   ty.hidden=!(g.typing&&act);
 }
 function capUpdate(dt){
-  const g=CG,d=g.dino;d.t+=dt*g.speed*.03;
+  const g=CG,d=g.dino;if(!g.lis)d.t+=dt*g.speed*.03;
   if(g.flash>0)g.flash-=dt;
   if(g.st==="run"){
-    const o=g.obs,boost=d.air&&g.ans==="ok",sp=boost?5.4:g.speed;
+    /* đang nghe micro thì đứng yên: chờ cấp quyền và chờ kết quả không bị tính giờ */
+    const o=g.obs,boost=d.air&&g.ans==="ok",sp=g.lis?0:boost?5.4:g.speed;
     g.off+=sp*dt;if(o)o.x-=sp*dt;
     g.clouds.forEach(c=>{c.x-=sp*.15*dt;if(c.x<-50){c.x=g.W+Math.random()*120;c.y=20+Math.random()*50;}});
     g.peb.forEach(p=>{p.x-=sp*dt;if(p.x<-6){p.x=g.W+Math.random()*60;p.y=CAP_G+4+Math.random()*22;}});
