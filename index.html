@@ -60,14 +60,14 @@ mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,tran
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:2px solid var(--line)}
 .top-in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px}
-.icon-btn{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
 .icon-btn:hover{background:var(--soft)}
-.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-align:left}
+.brand{min-height:44px;display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-align:left}
 .logo{width:38px;height:38px;border-radius:50%;background:var(--hi);border:2px solid var(--ink);overflow:hidden;display:inline-flex;align-items:flex-end;justify-content:center;flex:none}
 .bn{font-family:var(--f-d);font-weight:700;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bn b{color:var(--pen);font-weight:800}
 .tools{display:flex;align-items:center;gap:2px}
-.pill{height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:.8rem;font-weight:700;white-space:nowrap;margin-right:4px}
+.pill{height:44px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:.8rem;font-weight:700;white-space:nowrap;margin-right:4px}
 @media (max-width:460px){.tools>button:nth-child(2){display:none}.pill{padding:0 10px;margin-right:0}.bn{font-size:1.02rem}}
 .pill:hover{border-color:var(--pen)}
 
@@ -75,7 +75,7 @@ mark{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,tran
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 @media (min-width:700px){.chips{flex-wrap:wrap;overflow-x:visible}}
-.chip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:.86rem;font-weight:600;white-space:nowrap}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:.86rem;font-weight:600;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
 .stack{display:flex;flex-direction:column;gap:14px}
 .sub{color:var(--muted);max-width:62ch}
@@ -122,7 +122,7 @@ h3.term{font-size:1.3rem}
 .btn.pri{background:var(--pen);border-color:var(--pen);color:var(--on-pen);box-shadow:0 3px 0 color-mix(in srgb,var(--pen) 55%,#000)}
 .btn.good{border-color:var(--good);color:var(--good)}
 .btn.bad{border-color:var(--bad);color:var(--bad)}
-.btn.mini{min-height:36px;padding:0 12px;font-size:.84rem;border-radius:10px}
+.btn.mini{min-height:44px;padding:0 12px;font-size:.84rem;border-radius:10px}
 .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .pres .btn,.pres-bot .btn,.tmset .btn{box-shadow:none}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -144,7 +144,7 @@ h3.term{font-size:1.3rem}
 .stat .v{font-family:var(--f-d);font-size:1.9rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat .v small{font-size:1rem;font-weight:600;color:var(--muted)}
 .subtabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--line);margin:0 0 12px}
-.subtabs button{flex:1;min-height:42px;border-radius:10px;font-weight:700;font-size:.92rem;color:var(--muted)}
+.subtabs button{flex:1;min-height:44px;border-radius:10px;font-weight:700;font-size:.92rem;color:var(--muted)}
 .subtabs button[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 0 0 2px var(--pen)}
 .prog1{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:600;text-align:left}
 .prog1 .pg{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
@@ -312,11 +312,11 @@ h3.term{font-size:1.3rem}
   .dnav{display:flex;gap:4px;flex:1;margin-left:14px}
   .top{background:transparent;border-bottom:0;padding:10px 16px 0}
   .top-in{background:color-mix(in srgb,var(--paper) 94%,transparent);border:2px solid var(--line);border-radius:30px;box-shadow:0 10px 24px -14px rgba(40,30,80,.45);padding:8px 18px}
-  .dnav button{display:flex;align-items:center;gap:6px;white-space:nowrap;height:38px;padding:0 12px;border-radius:99px;font-weight:700;font-size:.92rem;color:var(--muted)}
+  .dnav button{display:flex;align-items:center;gap:6px;white-space:nowrap;height:44px;padding:0 12px;border-radius:99px;font-weight:700;font-size:.92rem;color:var(--muted)}
   .dnav button:hover{background:var(--soft)}
   .dnav .ic{width:19px;height:19px}
   .dnav button[aria-current="page"]{background:var(--pen);color:var(--on-pen)}
-  .gsearch{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;height:38px;margin-right:6px}
+  .gsearch{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;height:44px;margin-right:6px}
   .gsearch input{border:0;background:transparent;outline:0;font:inherit;font-size:.9rem;width:120px;color:var(--ink)}
   .gsearch svg{width:18px;height:18px;color:var(--muted)}
   .top-in>.icon-btn[data-a="menu"]{display:none}
@@ -354,7 +354,7 @@ h3.term{font-size:1.3rem}
 .pres-ctl .btn{flex:1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--on-board)}
 .pres-ctl .btn.pri{flex:2;background:var(--hi);border-color:var(--hi);color:var(--on-hi)}
 .pres-bot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pres-bot .btn{min-height:40px;padding:0 12px;font-size:.84rem;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--on-board)}
+.pres-bot .btn{min-height:44px;padding:0 12px;font-size:.84rem;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--on-board)}
 .pres-bot .t{font-family:var(--f-d);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums;margin-left:auto}
 .pres-bot .t.done{color:var(--bad)}
 .tmset{display:flex;gap:6px}
@@ -369,7 +369,7 @@ h3.term{font-size:1.3rem}
 .exb{flex:1;min-width:0;display:flex;flex-direction:column}
 .ene{font-weight:500}
 .vie{color:var(--muted);font-size:.9rem}
-.icon-btn.mini{width:34px;height:34px;flex:none}
+.icon-btn.mini{width:44px;height:44px;flex:none}
 /* Tương tác: thẻ tình huống */
 .sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .sit{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;align-self:stretch;height:100%;text-align:left;min-height:136px;padding:14px 16px;border-radius:22px;color:var(--ink);cursor:pointer;
@@ -379,6 +379,8 @@ h3.term{font-size:1.3rem}
 .sit:hover{transform:translateY(-2px)}
 .sit:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .ptr :is(button,a,[tabindex]):focus-visible,[tabindex="-1"]:focus{outline:none}
+summary{min-height:44px;align-content:center}
+@media (max-width:360px){.top-in{padding:8px 10px;gap:2px}.logo{width:32px;height:32px}.brand{gap:6px}.bn{font-size:.92rem}}
 .why{display:flex;flex-direction:column;gap:4px;padding:14px 16px}.why p{margin:0}
 .sit{--ad:color-mix(in srgb,var(--a) 62%,#000)}
 .sit-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ad);color:#fff;font-weight:800;font-size:.82rem}
@@ -1546,7 +1548,7 @@ const LESSONS=[{
          ["An obtuse angle is bigger than a right angle.","Góc tù lớn hơn góc vuông.","obtuse angle|bigger"],
          ["A straight angle is one hundred and eighty degrees.","Góc bẹt bằng một trăm tám mươi độ.","straight angle|degrees"],
          ["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],
-    stu:[["This is an ___ angle.","Đây là góc ___.","angle"],
+    stu:[["This is a/an ___ angle.","Đây là góc ___.","angle"],
          ["It is smaller than a right angle.","Nó bé hơn góc vuông.","smaller"]],
     probs:[["30°","Thirty degrees.","Ba mươi độ."],
            ["90°","Ninety degrees.","Chín mươi độ."],
@@ -1559,7 +1561,7 @@ const LESSONS=[{
          ["Read the number where the other side crosses.","Đọc số ở chỗ cạnh còn lại đi qua.","Read|crosses"],
          ["How many degrees is this angle?","Góc này bao nhiêu độ?","degrees"]],
     stu:[["The angle is ___ degrees.","Góc này bằng ___ độ.","degrees"],
-         ["It is an ___ angle because it is ___ than ninety degrees.","Nó là góc ___ vì nó ___ hơn chín mươi độ.","because"]]},
+         ["It is a/an ___ angle because it is ___ than ninety degrees.","Nó là góc ___ vì nó ___ hơn chín mươi độ.","because"]]},
    {t:"Phân loại và tổng kết",min:9,lv:3,task:"Nhìn một góc và xếp vào đúng loại, giải thích vì sao.",prod:"Bảng phân loại các góc, mỗi góc kèm một câu giải thích.",
     act:["Phát 8 thẻ góc, nhóm xếp vào bốn cột: nhọn, vuông, tù, bẹt.","Mỗi nhóm giải thích một thẻ trước lớp.","Cuối tiết hỏi một điều đã học."],
     say:[["Sort the cards into four groups.","Xếp các thẻ vào bốn nhóm.","Sort|four groups"],
@@ -1786,28 +1788,31 @@ LESSONS.forEach((L,li)=>{
 const LSAMPLE={"cong-10":1,"bang-nhan-2-5":1,"chia-du":1,"cac-loai-goc":1,"phan-tram":1};
 const LMIX=[
  {vi:"Tiếng Việt 80–90%, tiếng Anh 10–20%",en:"Vietnamese 80–90%, English 10–20%",
-  how:["Giảng Toán bằng tiếng Việt.","Tiếng Anh chỉ ở từ vựng, câu lệnh ngắn và trò chơi cuối giờ."],
-  howEn:["Teach the maths in Vietnamese.","English is only for vocabulary, short commands and an end-of-lesson game."]},
+  how:["Giảng Toán bằng tiếng Việt. Câu hỏi vì sao và bài toán đố cũng làm bằng tiếng Việt, để ít tiếng Anh mà vẫn phải suy nghĩ.","Tiếng Anh chỉ ở từ vựng, câu lệnh ngắn và trò chơi cuối giờ."],
+  howEn:["Teach the maths in Vietnamese. Why-questions and word problems are in Vietnamese too, so less English never means less thinking.","English is only for vocabulary, short commands and an end-of-lesson game."]},
  {vi:"Tiếng Việt 50%, tiếng Anh 50%",en:"Vietnamese 50%, English 50%",
   how:["Khái niệm trừu tượng giải thích bằng tiếng Việt.","Câu lệnh, đề ngắn và phần trình bày dùng tiếng Anh (chuyển mã có chủ đích)."],
   howEn:["Explain abstract ideas in Vietnamese.","Use English for commands, short problems and presenting answers (purposeful translanguaging)."]},
- {vi:"Tiếng Anh 90–100%",en:"English 90–100%",
-  how:["Cả tiết bằng tiếng Anh, không dịch.","Dùng hình, vật thật, ký hiệu và động tác để học sinh tự suy luận."],
-  howEn:["The whole lesson is in English, with no translating.","Use pictures, objects, symbols and gestures so students reason on their own."]}
+ {vi:"Tiếng Anh khoảng 90%, tiếng Việt khi cần",en:"English about 90%, Vietnamese when needed",
+  how:["Tiếng Anh dẫn dắt cả tiết, dùng hình, vật thật, ký hiệu và động tác để học sinh tự suy luận.","Khi em chưa hiểu: nói chậm kèm hình trước, rồi giải thích ngắn bằng tiếng Việt và nói lại câu tiếng Anh. Lớp 1 và lớp 2 có thể cần nhiều hơn.","Em được nghĩ và bàn với bạn bằng tiếng Việt, sau đó trình bày bằng tiếng Anh."],
+  howEn:["English leads the whole lesson, with pictures, objects, symbols and gestures so students reason on their own.","If a child is lost: say it slowly with a picture first, then explain briefly in Vietnamese and repeat the English. Grades 1 and 2 may need this more.","Students may think and talk with a partner in Vietnamese, then present in English."]}
 ];
 const st_=(t,min,task,prod,act,say,stu,probs)=>({t:t,min:min,task:task,prod:prod,act:act,say:say,stu:stu,probs:probs});
 const LFLOW={
 "cong-10":[[
- st_("Đếm và gộp đồ vật",7,"Gộp hai nhóm đồ vật và tìm tổng, ví dụ 3 bút và 2 bút.","Mỗi cặp nói được tổng bằng tiếng Việt.",
+ st_("Đếm và gộp đồ vật",6,"Gộp hai nhóm đồ vật và tìm tổng, ví dụ 3 bút và 2 bút.","Mỗi cặp nói được tổng bằng tiếng Việt.",
   ["Bỏ 3 bút vào hộp thứ nhất, 2 bút vào hộp thứ hai. Hỏi bằng tiếng Việt: có tất cả mấy cây bút?","Mời một em đếm to, cả lớp đếm lại khi đổ chung hai hộp.","Chỉ dùng một câu tiếng Anh: Let's count."],
   [["Let's count.","Ta cùng đếm nhé.","count"]],[["Five.","Năm.","five"]]),
- st_("Giảng phép cộng bằng tiếng Việt",12,"Hiểu cộng là gộp lại, viết 3 + 2 = 5 và nhận ra 3 + 2 = 2 + 3.","Ba phép cộng viết trong vở, kèm kết quả.",
+ st_("Giảng phép cộng bằng tiếng Việt",10,"Hiểu cộng là gộp lại, viết 3 + 2 = 5 và nhận ra 3 + 2 = 2 + 3.","Ba phép cộng viết trong vở, kèm kết quả.",
   ["Viết 3 + 2 = 5, giảng bằng tiếng Việt: cộng nghĩa là gộp hai nhóm lại.","Đổi thành 2 + 3 = 5, hỏi vì sao kết quả vẫn bằng nhau.","Học sinh làm ba phép cộng trong vở, giáo viên đi kiểm tra."],
   [["This sign means plus.","Dấu này nghĩa là cộng.","plus"]],[["Five.","Năm.","five"]]),
- st_("Luyện tập trong vở",8,"Làm các phép cộng trong phạm vi 10.","Sáu phép cộng làm đúng trong vở.",
-  ["Phát phiếu sáu phép cộng, học sinh làm cá nhân bằng tiếng Việt.","Chữa bài, mời vài em nêu cách làm."],
+ st_("Luyện tập trong vở",5,"Làm các phép cộng trong phạm vi 10.","Bốn phép cộng làm đúng trong vở.",
+  ["Phát phiếu bốn phép cộng, học sinh làm cá nhân bằng tiếng Việt.","Chữa bài, mời vài em nêu cách làm."],
   [["Well done!","Giỏi lắm!","Well done"]],[["I have finished.","Em làm xong rồi.","finished"]]),
- st_("Từ vựng và trò chơi cuối giờ",8,"Làm quen các từ add, plus, equals, altogether và đọc to một phép cộng đơn giản.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một phép cộng.",
+ Object.assign(st_("Bài toán đố và hỏi vì sao",7,"Giải bài toán: Trung thu, tổ em có 7 chiếc đèn lồng đỏ và vàng. Có thể có mấy chiếc đỏ, mấy chiếc vàng?","Mỗi cặp tìm được ít nhất hai cách và nói vì sao đúng (tiếng Việt).",
+  ["Đọc đề bằng tiếng Việt, cho các cặp dùng que tính hoặc hình vẽ để thử.","Hỏi: Còn cách nào khác không? Vì sao 3 đỏ, 4 vàng và 4 đỏ, 3 vàng đều được 7?","Đáp án và lý do nói bằng tiếng Việt. Cô/thầy chỉ thêm một câu tiếng Anh: How do you know?"],
+  [["How do you know?","Làm sao em biết?","How do you know"]],[["Because ___.","Vì ___.","Because"]]),{add:1}),
+ st_("Từ vựng và trò chơi cuối giờ",7,"Làm quen các từ add, plus, equals, altogether và đọc to một phép cộng đơn giản.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một phép cộng.",
   ["Dán thẻ add, plus, equals, altogether lên bảng, nói nghĩa tiếng Việt từng thẻ.","Trò chơi nối thẻ: nhóm nối thẻ tiếng Anh với thẻ tiếng Việt.","Cả lớp đọc theo: Three plus two equals five."],
   [["We add two groups together.","Ta cộng hai nhóm lại với nhau.","add"],["Three plus two equals five.","3 cộng 2 bằng 5.","plus|equals"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],
   [["This is the ___.","Đây là ___.",""]],
@@ -1827,30 +1832,33 @@ const LFLOW={
   ["Mời 3–4 cặp nói một phép cộng trước lớp bằng tiếng Anh.","Hỏi bằng tiếng Việt: hôm nay em học được gì?","Em nào cần có thể trả lời bằng tiếng Việt, giáo viên nhắc lại bằng tiếng Anh."],
   [["Well done! Tell me one thing you learned.","Giỏi lắm! Nói một điều em đã học.","learned"]],[["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ],[
- st_("Nhìn và đoán",6,"Gộp hai nhóm đồ vật bằng cách quan sát, không dùng tiếng Việt.","Mỗi cặp nói được tổng bằng tiếng Anh.",
-  ["Đặt 3 bút ở hộp này, 2 bút ở hộp kia, chỉ tay và dùng động tác, nói hoàn toàn bằng tiếng Anh.","Hỏi: How many pencils altogether? Học sinh đoán rồi đếm để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình, không dịch."],
+ st_("Nhìn và đoán",6,"Gộp hai nhóm đồ vật bằng cách quan sát và nghe tiếng Anh.","Mỗi cặp nói được tổng bằng tiếng Anh.",
+  ["Đặt 3 bút ở hộp này, 2 bút ở hộp kia, chỉ tay và dùng động tác, nói bằng tiếng Anh.","Hỏi: How many pencils altogether? Học sinh đoán rồi đếm để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình. Nếu vẫn chưa hiểu, giải thích ngắn bằng tiếng Việt rồi nói lại câu tiếng Anh."],
   [["Look. Three pencils here, two pencils here.","Nhìn này. Ba cây bút ở đây, hai cây ở đây.","Look"],["How many pencils altogether?","Có tất cả mấy cây bút?","altogether"]],[["There are five pencils altogether.","Có tất cả năm cây bút.","altogether"]]),
  st_("Khám phá theo cặp",10,"Lập phép cộng bằng thẻ số và tìm quy luật đổi chỗ.","Một phiếu của cặp: ba cặp phép cộng đổi chỗ và nhận xét.",
   ["Phát thẻ số, các cặp tự lập phép cộng và đọc cho nhau nghe bằng tiếng Anh.","Hỏi: Is two plus three the same as three plus two? How do you know?","Học sinh dùng đồ vật để chứng tỏ."],
   [["Is two plus three the same?","2 cộng 3 có giống không?","same"],["How do you know?","Làm sao em biết?","How do you know"]],[["Yes, the sum is the same.","Có, tổng vẫn như nhau.","same"],["I know because ___.","Em biết vì ___.","because"]]),
- st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố đơn giản: Lan có 4 quả táo, Nam có 5 quả táo. Có tất cả bao nhiêu quả?","Lời giải có phép cộng và câu trả lời đầy đủ.",
-  ["Đọc đề bằng tiếng Anh kèm hình vẽ táo.","Các nhóm thảo luận bằng tiếng Anh, viết phép cộng và câu trả lời.","Đi quanh lớp, chỉ gợi ý bằng hình, không dịch."],
-  [["Lan has four apples. Nam has five apples.","Lan có 4 quả táo. Nam có 5 quả táo.","apples"],["How many apples altogether?","Có tất cả bao nhiêu quả táo?","altogether"]],[["Four plus five equals nine.","4 cộng 5 bằng 9.","plus|equals"],["There are nine apples altogether.","Có tất cả chín quả táo.","altogether"]]),
+ st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố đơn giản: Trung thu, Lan làm 4 chiếc đèn ông sao, Nam làm 5 chiếc. Có tất cả bao nhiêu chiếc?","Lời giải có phép cộng và câu trả lời đầy đủ.",
+  ["Đọc đề bằng tiếng Anh kèm hình vẽ đèn ông sao.","Các nhóm bàn bạc, được dùng cả tiếng Việt, rồi viết phép cộng và câu trả lời bằng tiếng Anh.","Đi quanh lớp, gợi ý bằng hình trước, cần thì thêm một câu tiếng Việt."],
+  [["It is the Mid-Autumn Festival. Lan makes four star lanterns. Nam makes five star lanterns.","Hôm nay là Tết Trung thu. Lan làm 4 chiếc đèn ông sao. Nam làm 5 chiếc đèn ông sao.","star lanterns"],["How many lanterns altogether?","Có tất cả bao nhiêu chiếc đèn?","altogether"]],[["Four plus five equals nine.","4 cộng 5 bằng 9.","plus|equals"],["There are nine lanterns altogether.","Có tất cả chín chiếc đèn.","altogether"]]),
  st_("Trình bày trước lớp",9,"Trình bày lời giải và giải thích bằng tiếng Anh.","Mỗi nhóm nói được phép cộng, đáp số và lý do.",
   ["Mỗi nhóm lên nói phép cộng, đáp số và vì sao.","Cả lớp hỏi lại: How do you know?","Chốt bằng câu hỏi: What did you learn today?"],
   [["Please explain your answer.","Hãy giải thích đáp án.","explain"],["What did you learn today?","Hôm nay em học được gì?","learn"]],[["I added ___ and ___.","Em cộng ___ và ___.","added"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ]],
 "bang-nhan-2-5":[[
- st_("Xếp nhóm bằng nhau",7,"Xếp các đĩa có số hạt bằng nhau và nhận ra nhiều nhóm bằng nhau là phép nhân.","Mỗi cặp nói được có mấy đĩa, mỗi đĩa mấy hạt (bằng tiếng Việt).",
+ st_("Xếp nhóm bằng nhau",6,"Xếp các đĩa có số hạt bằng nhau và nhận ra nhiều nhóm bằng nhau là phép nhân.","Mỗi cặp nói được có mấy đĩa, mỗi đĩa mấy hạt (bằng tiếng Việt).",
   ["Đặt 2 hạt vào mỗi đĩa, làm 4 đĩa. Hỏi bằng tiếng Việt: có tất cả mấy hạt?","Đếm cách 2: 2, 4, 6, 8.","Chỉ dùng một câu tiếng Anh: Let's count in twos."],
   [["Let's count in twos.","Ta đếm cách hai.","count"]],[["Eight.","Tám.","eight"]]),
- st_("Giảng bảng nhân 2 và 5",12,"Hiểu phép nhân là gộp các nhóm bằng nhau; thuộc bảng nhân 2 và 5.","Bảng nhân 2 hoặc 5 điền xong trong vở.",
+ st_("Giảng bảng nhân 2 và 5",10,"Hiểu phép nhân là gộp các nhóm bằng nhau; thuộc bảng nhân 2 và 5.","Bảng nhân 2 hoặc 5 điền xong trong vở.",
   ["Giảng bằng tiếng Việt: 4 nhóm 2 là 4 × 2 = 8.","Treo bảng nhân 2 và bảng nhân 5, đọc theo hàng bằng tiếng Việt.","Cho học sinh nhận xét chữ số tận cùng của bảng nhân 5."],
   [["This sign means times.","Dấu này nghĩa là nhân.","times"]],[["Eight.","Tám.","eight"]]),
- st_("Luyện thuộc trong vở",8,"Tính nhanh các phép nhân trong bảng nhân 2 và 5.","Mười phép nhân làm đúng trong vở.",
-  ["Phát phiếu mười phép nhân, học sinh làm cá nhân.","Chữa bài, mời vài em đọc kết quả bằng tiếng Việt."],
+ st_("Luyện thuộc trong vở",5,"Tính nhanh các phép nhân trong bảng nhân 2 và 5.","Sáu phép nhân làm đúng trong vở.",
+  ["Phát phiếu sáu phép nhân, học sinh làm cá nhân.","Chữa bài, mời vài em đọc kết quả bằng tiếng Việt."],
   [["Well done!","Giỏi lắm!","Well done"]],[["I have finished.","Em làm xong rồi.","finished"]]),
- st_("Từ vựng và trò chơi cuối giờ",8,"Làm quen các từ times, product, multiply và đọc to vài phép nhân đơn giản.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một phép nhân.",
+ Object.assign(st_("Bài toán đố và hỏi vì sao",7,"Giải bài toán: Ngày Tết, mẹ xếp 5 đĩa, mỗi đĩa 2 chiếc bánh chưng nhỏ. Có tất cả mấy chiếc? Nếu thêm 1 đĩa như thế thì sao?","Mỗi em viết phép nhân, đáp số và nói được vì sao dùng phép nhân (tiếng Việt).",
+  ["Đọc đề bằng tiếng Việt, học sinh vẽ hình rồi viết phép nhân.","Hỏi: Vì sao dùng phép nhân được? Thêm 1 đĩa thì tăng mấy chiếc, vì sao?","Đáp án và lý do nói bằng tiếng Việt. Cô/thầy chỉ thêm một câu tiếng Anh: How do you know?"],
+  [["How do you know?","Làm sao em biết?","How do you know"]],[["Because ___.","Vì ___.","Because"]]),{add:1}),
+ st_("Từ vựng và trò chơi cuối giờ",7,"Làm quen các từ times, product, multiply và đọc to vài phép nhân đơn giản.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một phép nhân.",
   ["Dán thẻ multiply, times, product lên bảng, nói nghĩa tiếng Việt từng thẻ.","Trò chơi nối thẻ tiếng Anh với tiếng Việt.","Cả lớp đọc theo: Two times three equals six."],
   [["We multiply to find the product.","Ta nhân để tìm tích.","multiply|product"],["Two times three equals six.","2 nhân 3 bằng 6.","times|equals"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],
   [["This is the ___.","Đây là ___.",""]],
@@ -1871,14 +1879,14 @@ const LFLOW={
   [["Tell me one thing you learned.","Nói một điều em đã học.","learned"]],[["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ],[
  st_("Quan sát các nhóm",6,"Nhận ra các nhóm bằng nhau bằng cách quan sát.","Mỗi cặp nói được số nhóm và số hạt mỗi nhóm bằng tiếng Anh.",
-  ["Xếp 4 đĩa, mỗi đĩa 2 hạt, nói hoàn toàn bằng tiếng Anh, chỉ tay và đếm.","Hỏi: How many beans in total? Học sinh đếm cách hai để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình, không dịch."],
+  ["Xếp 4 đĩa, mỗi đĩa 2 hạt, nói bằng tiếng Anh, chỉ tay và đếm.","Hỏi: How many beans in total? Học sinh đếm cách hai để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình. Nếu vẫn chưa hiểu, giải thích ngắn bằng tiếng Việt rồi nói lại câu tiếng Anh."],
   [["Look at the plates. There are four groups.","Nhìn các đĩa. Có bốn nhóm.","groups"],["Each group has two beans.","Mỗi nhóm có hai hạt.","Each"]],[["There are ___ beans in total.","Có tất cả ___ hạt.","total"]]),
  st_("Tìm quy luật",10,"Tìm quy luật của các tích trong bảng nhân 2 và 5.","Phiếu của nhóm ghi hai quy luật tìm được.",
-  ["Phát bảng nhân 2 và 5, hỏi: What do you notice?","Các nhóm thảo luận bằng tiếng Anh và ghi quy luật.","Mời nhóm nói: The products end in zero or five because …"],
+  ["Phát bảng nhân 2 và 5, hỏi: What do you notice?","Các nhóm bàn bạc, được dùng cả tiếng Việt, rồi nói quy luật bằng tiếng Anh.","Mời nhóm nói: The products end in zero or five because …"],
   [["What do you notice?","Em nhận ra điều gì?","notice"],["Why do you think so?","Vì sao em nghĩ vậy?","Why"]],[["I notice that ___.","Em nhận ra ___.","notice"],["The products end in ___.","Các tích tận cùng là ___.","products"]]),
- st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Có 6 hộp, mỗi hộp có 5 cây bút. Có tất cả bao nhiêu cây bút?","Lời giải có phép nhân và câu trả lời đầy đủ.",
-  ["Đọc đề bằng tiếng Anh kèm hình vẽ.","Các nhóm giải bằng tiếng Anh, viết phép nhân và câu trả lời.","Đi quanh lớp chỉ gợi ý bằng hình."],
-  [["There are six boxes. Each box has five pencils.","Có sáu hộp. Mỗi hộp có năm cây bút.","Each"],["How many pencils are there altogether?","Có tất cả bao nhiêu cây bút?","altogether"]],[["Six times five equals thirty.","6 nhân 5 bằng 30.","times|equals"],["There are thirty pencils altogether.","Có tất cả ba mươi cây bút.","altogether"]]),
+ st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Ngày Tết, bà gói bánh chưng rồi buộc thành 6 chồng, mỗi chồng 5 chiếc. Có tất cả bao nhiêu chiếc bánh?","Lời giải có phép nhân và câu trả lời đầy đủ.",
+  ["Đọc đề bằng tiếng Anh kèm hình vẽ.","Các nhóm giải bằng tiếng Anh, viết phép nhân và câu trả lời.","Đi quanh lớp, gợi ý bằng hình trước, cần thì thêm một câu tiếng Việt."],
+  [["Grandma makes banh chung for Tet. There are six stacks. Each stack has five cakes.","Bà gói bánh chưng ngày Tết. Có sáu chồng. Mỗi chồng có năm chiếc bánh.","Each"],["How many cakes are there altogether?","Có tất cả bao nhiêu chiếc bánh?","altogether"]],[["Six times five equals thirty.","6 nhân 5 bằng 30.","times|equals"],["There are thirty cakes altogether.","Có tất cả ba mươi chiếc bánh.","altogether"]]),
  st_("Trình bày trước lớp",9,"Trình bày lời giải và giải thích cách làm.","Mỗi nhóm nói được phép nhân, đáp số và cách làm.",
   ["Mỗi nhóm nói phép nhân, đáp số và cách làm.","Cả lớp hỏi lại: How did you find the answer?","Chốt: What did you learn today?"],
   [["Explain how you found the answer.","Giải thích cách em tìm ra đáp án.","Explain"]],[["I multiplied ___ by ___.","Em nhân ___ với ___.","multiplied"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
@@ -1887,13 +1895,16 @@ const LFLOW={
  st_("Chia kẹo thật",6,"Chia đều 17 viên kẹo cho 5 bạn và nhận ra còn thừa.","Mỗi nhóm nói được mỗi bạn được mấy viên, còn thừa mấy viên (tiếng Việt).",
   ["Đặt 17 viên kẹo, mời 5 học sinh làm năm bạn nhỏ.","Chia từng viên vào 5 đĩa, dừng khi không chia đều được nữa.","Chỉ dùng một câu tiếng Anh: Let's share equally."],
   [["Let's share equally.","Ta chia đều nhé.","share equally"]],[["Two left over.","Thừa hai.","left over"]]),
- st_("Giảng 17 : 5 = 3 (dư 2)",12,"Thực hiện và giải thích phép chia có dư; hiểu số dư luôn bé hơn số chia.","Phép chia 17 : 5 viết trong vở và phép thử lại.",
+ st_("Giảng 17 : 5 = 3 (dư 2)",10,"Thực hiện và giải thích phép chia có dư; hiểu số dư luôn bé hơn số chia.","Phép chia 17 : 5 viết trong vở và phép thử lại.",
   ["Giảng bằng tiếng Việt từng bước: 5 × 3 = 15, 17 − 15 = 2.","Giải thích vì sao số dư bé hơn số chia.","Viết phép thử: 5 × 3 + 2 = 17."],
   [["The remainder is the number left over.","Số dư là số còn thừa.","remainder"]],[["Two.","Hai.","two"]]),
- st_("Làm bài trong vở",9,"Làm các phép chia có dư và thử lại.","Bốn phép chia có dư làm đúng trong vở.",
-  ["Phát phiếu bốn phép chia, học sinh làm cá nhân.","Chữa bài, mời vài em nêu cách thử lại bằng tiếng Việt."],
+ st_("Làm bài trong vở",5,"Làm các phép chia có dư và thử lại.","Hai phép chia có dư làm đúng trong vở.",
+  ["Phát phiếu hai phép chia, học sinh làm cá nhân.","Chữa bài, mời vài em nêu cách thử lại bằng tiếng Việt."],
   [["Well done!","Giỏi lắm!","Well done"]],[["I have finished.","Em làm xong rồi.","finished"]]),
- st_("Từ vựng và trò chơi cuối giờ",8,"Làm quen các từ dividend, divisor, quotient, remainder và đọc to một phép chia.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được 17 : 5.",
+ Object.assign(st_("Bài toán đố và hỏi vì sao",7,"Giải bài toán: 23 bạn đi hội làng bằng thuyền, mỗi thuyền chở nhiều nhất 4 bạn. Cần ít nhất mấy chiếc thuyền?","Mỗi nhóm nêu được đáp số 6 thuyền và giải thích vì sao không phải 5 (tiếng Việt).",
+  ["Đọc đề bằng tiếng Việt, các nhóm vẽ hình hoặc viết 23 : 4 = 5 (dư 3).","Hỏi: 3 bạn còn lại đi thế nào? Vì sao đáp số là 6 mà không phải 5?","Đáp án và lý do nói bằng tiếng Việt. Cô/thầy chỉ thêm một câu tiếng Anh: How do you know?"],
+  [["How do you know?","Làm sao em biết?","How do you know"]],[["Because ___.","Vì ___.","Because"]]),{add:1}),
+ st_("Từ vựng và trò chơi cuối giờ",7,"Làm quen các từ dividend, divisor, quotient, remainder và đọc to một phép chia.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được 17 : 5.",
   ["Dán bốn thẻ từ cạnh phép tính 17 : 5 = 3 (dư 2), nói nghĩa tiếng Việt từng thẻ.","Trò chơi nối thẻ tiếng Anh với tiếng Việt.","Cả lớp đọc theo: Seventeen divided by five is three, remainder two."],
   [["The dividend is the number we divide.","Số bị chia là số ta đem chia.","dividend"],["Seventeen divided by five is three, remainder two.","17 chia 5 được 3, dư 2.","divided by|remainder"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],[["This is the ___.","Đây là ___.",""]])
 ],[
@@ -1911,14 +1922,14 @@ const LFLOW={
   [["Tell me one thing you learned.","Nói một điều em đã học.","learned"]],[["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ],[
  st_("Chia đều và đoán số dư",6,"Chia đều đồ vật bằng cách quan sát và đoán số dư.","Mỗi nhóm nói được số dư bằng tiếng Anh.",
-  ["Chia 17 viên kẹo cho 5 đĩa, nói hoàn toàn bằng tiếng Anh, chỉ tay và đếm.","Hỏi: How many are left over? Học sinh đoán rồi kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình, không dịch."],
+  ["Chia 17 viên kẹo cho 5 đĩa, nói bằng tiếng Anh, chỉ tay và đếm.","Hỏi: How many are left over? Học sinh đoán rồi kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình. Nếu vẫn chưa hiểu, giải thích ngắn bằng tiếng Việt rồi nói lại câu tiếng Anh."],
   [["Let's share 17 sweets equally among 5 children.","Ta chia đều 17 viên kẹo cho 5 bạn.","share"],["How many sweets are left over?","Còn thừa mấy viên kẹo?","left over"]],[["There are two sweets left over.","Còn thừa hai viên kẹo.","left over"]]),
  st_("Khám phá: số dư và số chia",10,"Khám phá quy luật: số dư luôn bé hơn số chia.","Phiếu nhóm: ít nhất ba phép chia thử và một nhận xét.",
   ["Các nhóm thử 17 : 5, 23 : 4, 29 : 6 và ghi thương, số dư.","Hỏi: Is the remainder bigger or smaller than the divisor? Why?","Nhóm nêu nhận xét bằng tiếng Anh."],
   [["Is the remainder bigger or smaller than the divisor?","Số dư lớn hơn hay bé hơn số chia?","bigger|smaller"],["Why do you think so?","Vì sao em nghĩ vậy?","Why"]],[["The remainder is always smaller than the divisor because ___.","Số dư luôn bé hơn số chia vì ___.","always|because"]]),
- st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Có 29 quả táo, xếp vào các giỏ, mỗi giỏ 6 quả. Cần mấy giỏ đầy và còn thừa mấy quả?","Lời giải có phép chia có dư và câu trả lời đầy đủ.",
-  ["Đọc đề bằng tiếng Anh kèm hình vẽ giỏ táo.","Các nhóm giải và viết lời giải bằng tiếng Anh.","Đi quanh lớp chỉ gợi ý bằng hình."],
-  [["There are twenty-nine apples. Each basket holds six apples.","Có 29 quả táo. Mỗi giỏ đựng 6 quả.","basket"],["How many full baskets are there?","Có bao nhiêu giỏ đầy?","full"]],[["Twenty-nine divided by six is four, remainder five.","29 chia 6 được 4, dư 5.","divided by|remainder"],["There are four full baskets and five apples left over.","Có 4 giỏ đầy và thừa 5 quả táo.","left over"]]),
+ st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Ở chợ quê, cô bán hàng có 29 quả xoài, xếp vào các giỏ, mỗi giỏ 6 quả. Được mấy giỏ đầy và còn thừa mấy quả?","Lời giải có phép chia có dư và câu trả lời đầy đủ.",
+  ["Đọc đề bằng tiếng Anh kèm hình vẽ giỏ xoài.","Các nhóm giải và viết lời giải bằng tiếng Anh.","Đi quanh lớp, gợi ý bằng hình trước, cần thì thêm một câu tiếng Việt."],
+  [["A seller at the village market has twenty-nine mangoes. Each basket holds six mangoes.","Cô bán hàng ở chợ quê có 29 quả xoài. Mỗi giỏ đựng 6 quả.","basket"],["How many full baskets are there?","Có bao nhiêu giỏ đầy?","full"]],[["Twenty-nine divided by six is four, remainder five.","29 chia 6 được 4, dư 5.","divided by|remainder"],["There are four full baskets and five mangoes left over.","Có 4 giỏ đầy và thừa 5 quả xoài.","left over"]]),
  st_("Trình bày và phản biện",9,"Trình bày lời giải và phản biện đáp án của nhóm khác.","Mỗi nhóm nói được đáp án, cách làm và nhận xét một nhóm khác.",
   ["Mỗi nhóm trình bày lời giải bằng tiếng Anh.","Nhóm khác hỏi và kiểm tra: Can you check my answer, please?","Chốt: What did you learn today?"],
   [["Explain how you found the answer.","Giải thích cách em tìm ra đáp án.","Explain"]],[["Can you check my answer, please?","Bạn kiểm tra đáp án giúp mình nhé?","check"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
@@ -1927,15 +1938,18 @@ const LFLOW={
  st_("Tìm góc trong lớp",6,"Nhận ra các góc có sẵn trong lớp và so với góc vuông.","Mỗi nhóm kể được ba góc tìm thấy (tiếng Việt).",
   ["Chỉ góc bảng, góc cửa, góc cuốn sách, giới thiệu đỉnh và hai cạnh bằng tiếng Việt.","Dùng hai tay làm hai cạnh, mở rộng dần.","Chỉ dùng một câu tiếng Anh: This is an angle."],
   [["This is an angle.","Đây là một góc.","angle"]],[["Here.","Ở đây.","Here"]]),
- st_("Giảng bốn loại góc",12,"Phân biệt góc nhọn, vuông, tù, bẹt bằng cách so với góc vuông.","Bốn thẻ góc dán đúng tên (tiếng Việt).",
+ st_("Giảng bốn loại góc",9,"Phân biệt góc nhọn, vuông, tù, bẹt bằng cách so với góc vuông.","Bốn thẻ góc dán đúng tên (tiếng Việt).",
   ["Dùng tờ giấy gấp làm góc vuông chuẩn, giảng bằng tiếng Việt.","Mỗi loại góc có một động tác tay.","Học sinh so các góc trên thẻ với góc vuông."],
   [["This is a right angle.","Đây là góc vuông.","right angle"]],[["Bigger.","Lớn hơn.","Bigger"]]),
- st_("Đo góc bằng thước đo góc",10,"Đo một góc bằng thước đo góc và đọc số đo.","Ba góc đã đo, ghi số đo và loại góc (tiếng Việt).",
+ st_("Đo góc bằng thước đo góc",8,"Đo một góc bằng thước đo góc và đọc số đo.","Ba góc đã đo, ghi số đo và loại góc (tiếng Việt).",
   ["Làm mẫu bằng tiếng Việt: đặt tâm thước vào đỉnh, một cạnh nằm trên vạch 0.","Các cặp đo ba góc trên phiếu.","Chữa bài."],
   [["How many degrees is this angle?","Góc này bao nhiêu độ?","degrees"]],[["Sixty degrees.","60 độ.","degrees"]]),
- st_("Từ vựng và trò chơi cuối giờ",7,"Làm quen các từ acute, right, obtuse, straight angle và đọc số đo bằng tiếng Anh.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một số đo.",
+ Object.assign(st_("Bài toán đố và hỏi vì sao",6,"Giải bài toán: Bạn Nam ghép hai góc nhọn ở con diều và nói luôn được góc tù. Nam nói đúng không?","Mỗi nhóm có ít nhất hai ví dụ và một câu giải thích (tiếng Việt).",
+  ["Đọc đề bằng tiếng Việt, các nhóm ghép thử hai góc nhọn bằng giấy gấp, ví dụ 30° với 40° và 60° với 70°.","Hỏi: Khi nào được góc tù, khi nào không? Vì sao? Chốt: Nam nói chưa đúng, vì 30° + 40° = 70° vẫn là góc nhọn.","Đáp án và lý do nói bằng tiếng Việt. Cô/thầy chỉ thêm một câu tiếng Anh: How do you know?"],
+  [["How do you know?","Làm sao em biết?","How do you know"]],[["Because ___.","Vì ___.","Because"]]),{add:1}),
+ st_("Từ vựng và trò chơi cuối giờ",6,"Làm quen các từ acute, right, obtuse, straight angle và đọc số đo bằng tiếng Anh.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được một số đo.",
   ["Dán bốn thẻ angle, acute, obtuse, straight lên bảng, nói nghĩa tiếng Việt từng thẻ.","Trò chơi nối thẻ tiếng Anh với tiếng Việt.","Cả lớp đọc theo: Ninety degrees."],
-  [["An acute angle is smaller than a right angle.","Góc nhọn bé hơn góc vuông.","acute"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],[["This is an ___ angle.","Đây là góc ___.",""]],
+  [["An acute angle is smaller than a right angle.","Góc nhọn bé hơn góc vuông.","acute"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],[["This is a/an ___ angle.","Đây là góc ___.",""]],
   [["30°","Thirty degrees.","Ba mươi độ."],["90°","Ninety degrees.","Chín mươi độ."],["180°","One hundred and eighty degrees.","Một trăm tám mươi độ."]])
 ],[
  st_("Tìm góc theo lệnh tiếng Anh",6,"Tìm các góc trong lớp theo lệnh tiếng Anh.","Mỗi nhóm nói được ba góc tìm thấy.",
@@ -1946,36 +1960,39 @@ const LFLOW={
   [["This is a right angle. It is ninety degrees.","Đây là góc vuông. Nó bằng 90 độ.","right angle"],["An obtuse angle is bigger than a right angle.","Góc tù lớn hơn góc vuông.","obtuse"]],[["It is smaller than a right angle.","Nó bé hơn góc vuông.","smaller"]]),
  st_("Đo góc theo cặp",12,"Đo ba góc, nói số đo và loại góc.","Phiếu cặp: ba góc, mỗi góc có số đo và loại góc.",
   ["Làm mẫu cách đặt thước đo góc, giải thích bằng tiếng Việt.","Các cặp đo và nói kết quả bằng khung câu tiếng Anh.","Chốt cách giải thích vì sao góc là nhọn hay tù bằng tiếng Việt."],
-  [["Put the centre of the protractor on the vertex.","Đặt tâm thước đo góc vào đỉnh.","vertex"],["How many degrees is this angle?","Góc này bao nhiêu độ?","degrees"]],[["The angle is ___ degrees.","Góc này là ___ độ.","degrees"],["It is an ___ angle because it is ___ than ninety degrees.","Đó là góc ___ vì nó ___ 90 độ.","because"]],
+  [["Put the centre of the protractor on the vertex.","Đặt tâm thước đo góc vào đỉnh.","vertex"],["How many degrees is this angle?","Góc này bao nhiêu độ?","degrees"]],[["The angle is ___ degrees.","Góc này là ___ độ.","degrees"],["It is a/an ___ angle because it is ___ than ninety degrees.","Đó là góc ___ vì nó ___ 90 độ.","because"]],
   [["30°","Thirty degrees.","Ba mươi độ."],["90°","Ninety degrees.","Chín mươi độ."],["120°","One hundred and twenty degrees.","Một trăm hai mươi độ."]]),
  st_("Viết câu kết luận và tổng kết",8,"Viết câu kết luận bằng tiếng Anh cho một góc đã đo.","Mỗi em viết một câu kết luận và nói một điều đã học.",
   ["Mỗi em viết một câu kết luận cho một góc đã đo.","Mời vài em đọc câu của mình.","Hỏi bằng tiếng Việt: em học được gì?"],
   [["Tell me one thing you learned.","Nói một điều em đã học.","learned"]],[["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ],[
  st_("Quan sát và mô tả",6,"Nhận ra và mô tả góc bằng cách quan sát.","Mỗi nhóm mô tả được ba góc bằng tiếng Anh.",
-  ["Chỉ các góc trong lớp, nói hoàn toàn bằng tiếng Anh kèm động tác hai tay.","Hỏi: What do you see? Is it smaller or bigger than a right angle?","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình, không dịch."],
+  ["Chỉ các góc trong lớp, nói bằng tiếng Anh kèm động tác hai tay.","Hỏi: What do you see? Is it smaller or bigger than a right angle?","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình. Nếu vẫn chưa hiểu, giải thích ngắn bằng tiếng Việt rồi nói lại câu tiếng Anh."],
   [["An angle has a vertex and two sides.","Góc có một đỉnh và hai cạnh.","vertex"],["Is it smaller or bigger than a right angle?","Nó bé hơn hay lớn hơn góc vuông?","smaller|bigger"]],[["I can see an angle on ___.","Em thấy một góc ở ___.","angle"]]),
  st_("Ước lượng rồi đo",10,"Ước lượng số đo rồi đo bằng thước đo góc.","Phiếu nhóm: ba góc có số ước lượng và số đo thật.",
   ["Phát thẻ góc, nhóm ước lượng rồi đo.","Hỏi: How close was your estimate?","Nhóm nói kết quả bằng tiếng Anh."],
   [["Estimate first. Then measure.","Ước lượng trước. Sau đó đo.","Estimate"],["How close was your estimate?","Ước lượng của em gần đúng đến đâu?","estimate"]],[["I estimate that the angle is about ___ degrees.","Em ước lượng góc khoảng ___ độ.","estimate"],["The angle is ___ degrees.","Góc này là ___ độ.","degrees"]]),
  st_("Phân loại và lập luận",10,"Xếp 8 thẻ góc vào bốn nhóm và giải thích lý do.","Bảng phân loại, mỗi góc kèm một câu lý do.",
-  ["Phát 8 thẻ góc, nhóm xếp vào bốn cột bằng tiếng Anh.","Hỏi: Why did you put this card here?","Nhóm nêu lý do bằng tiếng Anh."],
+  ["Phát 8 thẻ góc, có góc lấy từ hình con diều, mái đình, chiếc nón lá. Nhóm xếp vào bốn cột và gọi tên bằng tiếng Anh.","Hỏi: Why did you put this card here?","Nhóm nêu lý do bằng tiếng Anh."],
   [["Sort the cards into four groups.","Xếp các thẻ vào bốn nhóm.","Sort"],["Explain why you put this card here.","Giải thích vì sao em đặt thẻ này ở đây.","Explain"]],[["I put this card here because it is ___.","Em đặt thẻ này ở đây vì nó ___.","because"]]),
  st_("Trình bày trước lớp",9,"Trình bày cách phân loại và lập luận.","Mỗi nhóm nói được cách xếp và lý do.",
   ["Mỗi nhóm trình bày một thẻ góc bằng tiếng Anh.","Nhóm khác hỏi và phản biện.","Chốt: What did you learn today?"],
   [["Do you agree? Why or why not?","Em có đồng ý không? Vì sao?","agree"]],[["I agree because ___.","Em đồng ý vì ___.","agree"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ]],
 "phan-tram":[[
- st_("Tô lưới 100 ô",7,"Tô số ô tương ứng để thấy 1 phần trăm là 1 ô trên 100 ô.","Lưới 100 ô đã tô và một câu tiếng Việt nói bao nhiêu phần trăm đã tô.",
+ st_("Tô lưới 100 ô",6,"Tô số ô tương ứng để thấy 1 phần trăm là 1 ô trên 100 ô.","Lưới 100 ô đã tô và một câu tiếng Việt nói bao nhiêu phần trăm đã tô.",
   ["Phát lưới 10 × 10, yêu cầu tô 25 ô.","Hỏi bằng tiếng Việt: đã tô mấy ô trong 100 ô?","Viết 25 trên 100 rồi viết 25%."],
   [["Colour twenty-five squares.","Tô 25 ô vuông.","Colour"]],[["Twenty-five.","Hai mươi lăm.","twenty-five"]]),
- st_("Giảng phần trăm bằng tiếng Việt",12,"Hiểu phần trăm là số phần trong 100 phần; 25% = 25/100 = 0,25; tính 25% của 40.","Ba phép tính phần trăm của một số trong vở.",
+ st_("Giảng phần trăm bằng tiếng Việt",10,"Hiểu phần trăm là số phần trong 100 phần; 25% = 25/100 = 0,25; tính 25% của 40.","Ba phép tính phần trăm của một số trong vở.",
   ["Viết 25%, 25/100 và 0,25 cạnh nhau, giảng bằng tiếng Việt.","Làm mẫu 25% của 40 bằng hai cách.","Học sinh làm ba phép tính trong vở."],
   [["Percent means per hundred.","Phần trăm nghĩa là trên một trăm.","percent"]],[["Ten.","Mười.","ten"]]),
- st_("Luyện tính trong vở",8,"Tính 10%, 25%, 50% của một số.","Sáu phép tính làm đúng trong vở.",
-  ["Phát phiếu sáu phép tính, học sinh làm cá nhân.","Chữa bài, mời vài em nêu cách làm bằng tiếng Việt."],
+ st_("Luyện tính trong vở",5,"Tính 10%, 25%, 50% của một số.","Ba phép tính làm đúng trong vở.",
+  ["Phát phiếu ba phép tính, học sinh làm cá nhân.","Chữa bài, mời vài em nêu cách làm bằng tiếng Việt."],
   [["Well done!","Giỏi lắm!","Well done"]],[["I have finished.","Em làm xong rồi.","finished"]]),
- st_("Từ vựng và đọc số cuối giờ",8,"Làm quen các từ percent, whole, part và đọc to một vài số phần trăm.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được ba số phần trăm.",
+ Object.assign(st_("Bài toán đố và hỏi vì sao",7,"Giải bài toán: Ở chợ Tết, chậu quất giá 200 000 đồng được giảm 10%, chậu cúc giá 100 000 đồng được giảm 20%. Chậu nào được giảm nhiều tiền hơn?","Mỗi nhóm tính được số tiền giảm và giải thích kết quả (tiếng Việt).",
+  ["Cho học sinh đoán trước, rồi tính: 10% của 200 000 và 20% của 100 000 đều là 20 000 đồng.","Hỏi: Vì sao 20% lớn hơn 10% mà số tiền giảm lại bằng nhau?","Đáp án và lý do nói bằng tiếng Việt. Cô/thầy chỉ thêm một câu tiếng Anh: How do you know?"],
+  [["How do you know?","Làm sao em biết?","How do you know"]],[["Because ___.","Vì ___.","Because"]]),{add:1}),
+ st_("Từ vựng và đọc số cuối giờ",7,"Làm quen các từ percent, whole, part và đọc to một vài số phần trăm.","Mỗi em nối đúng ít nhất ba thẻ từ và đọc được ba số phần trăm.",
   ["Dán thẻ percent, whole, part lên bảng, nói nghĩa tiếng Việt từng thẻ.","Trò chơi nối thẻ tiếng Anh với tiếng Việt.","Cả lớp đọc theo: Twenty-five percent."],
   [["The whole is one hundred percent.","Cả là 100 phần trăm.","whole"],["Repeat after me.","Nhắc lại theo cô/thầy.","Repeat"]],[["This is the ___.","Đây là ___.",""]],
   [["25%","Twenty-five percent.","Hai mươi lăm phần trăm."],["50%","Fifty percent.","Năm mươi phần trăm."],["100%","One hundred percent.","Một trăm phần trăm."]])
@@ -1995,25 +2012,40 @@ const LFLOW={
   [["How many girls are there?","Có bao nhiêu em nữ?","girls"]],[["There are ___ girls in the class.","Lớp có ___ em nữ.","girls"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ],[
  st_("Đọc đề và dự đoán",6,"Quan sát lưới 100 ô và dự đoán phần trăm.","Mỗi cặp nói được phần trăm đã tô bằng tiếng Anh.",
-  ["Chiếu lưới có 25 ô tô màu, hỏi bằng tiếng Anh: What percent is coloured?","Học sinh đoán rồi đếm để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình, không dịch."],
+  ["Chiếu lưới có 25 ô tô màu, hỏi bằng tiếng Anh: What percent is coloured?","Học sinh đoán rồi đếm để kiểm tra.","Khi học sinh chưa hiểu, nhắc lại chậm kèm hình. Nếu vẫn chưa hiểu, giải thích ngắn bằng tiếng Việt rồi nói lại câu tiếng Anh."],
   [["There are one hundred squares in the whole grid.","Cả lưới có 100 ô.","whole"],["What percent is coloured?","Bao nhiêu phần trăm đã được tô?","percent"]],[["Twenty-five out of one hundred is twenty-five percent.","25 trên 100 là 25%.","percent"]]),
  st_("Tính 10%, 25%, 50% và so cách làm",10,"Tính phần trăm của một số bằng nhiều cách và so sánh.","Phiếu nhóm: ba phép tính, mỗi phép ghi cách làm.",
   ["Phát phiếu, các nhóm tính 10%, 25%, 50% của 40, 80, 120.","Hỏi: Is there more than one way? Which is quicker?","Nhóm nói cách làm bằng tiếng Anh."],
   [["Is there more than one way?","Có nhiều hơn một cách không?","way"],["Which way is quicker? Why?","Cách nào nhanh hơn? Vì sao?","quicker"]],[["I calculated it by ___.","Em tính bằng cách ___.","calculated"],["Twenty-five percent is one quarter, so ___.","25% là một phần tư, nên ___.","so"]]),
- st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Lớp có 30 học sinh, 40% là nữ. Có bao nhiêu em nữ?","Lời giải đầy đủ và câu trả lời bằng tiếng Anh.",
-  ["Đọc đề bằng tiếng Anh kèm hình.","Các nhóm giải, viết lời giải và câu trả lời bằng tiếng Anh.","Đi quanh lớp chỉ gợi ý bằng hình."],
-  [["A class has thirty students. Forty percent are girls.","Lớp có 30 học sinh. 40% là nữ.","percent"],["How many girls are there?","Có bao nhiêu em nữ?","girls"]],[["Forty percent of thirty is twelve.","40% của 30 là 12.","percent"],["There are twelve girls in the class.","Lớp có 12 em nữ.","girls"]]),
+ st_("Bài toán đố bằng tiếng Anh",10,"Giải bài toán đố: Chợ hoa Tết có 30 cây hoa, 40% là cây đào. Có bao nhiêu cây đào?","Lời giải đầy đủ và câu trả lời bằng tiếng Anh.",
+  ["Đọc đề bằng tiếng Anh kèm hình.","Các nhóm giải, viết lời giải và câu trả lời bằng tiếng Anh.","Đi quanh lớp, gợi ý bằng hình trước, cần thì thêm một câu tiếng Việt."],
+  [["A Tet flower market has thirty trees. Forty percent are peach trees.","Chợ hoa Tết có 30 cây hoa. 40% là cây đào.","percent"],["How many peach trees are there?","Có bao nhiêu cây đào?","peach trees"]],[["Forty percent of thirty is twelve.","40% của 30 là 12.","percent"],["There are twelve peach trees.","Có 12 cây đào.","peach trees"]]),
  st_("Trình bày lời giải",9,"Trình bày lời giải và giải thích cách chọn phương pháp.","Mỗi nhóm nói được đáp án, cách làm và lý do chọn cách đó.",
   ["Mỗi nhóm trình bày lời giải bằng tiếng Anh.","Nhóm khác hỏi: Why did you choose this way?","Chốt: What did you learn today?"],
   [["Explain how you found the answer.","Giải thích cách em tìm ra đáp án.","Explain"]],[["We chose this way because ___.","Nhóm em chọn cách này vì ___.","because"],["Today I learned that ___.","Hôm nay em học được ___.","learned"]])
 ]]
+};
+/* Tiêu chí quan sát: m = Toán (chung cho ba mức, nói tiếng nào cũng tính), e = tiếng Anh theo mức */
+const LCRIT={
+"cong-10":{m:["Gộp hai nhóm và tìm đúng tổng trong phạm vi 10.","Nói được vì sao 3 + 2 và 2 + 3 bằng nhau."],
+ e:[["Chỉ đúng thẻ add, plus, equals khi nghe."],["Đọc được một phép cộng theo khung: ___ plus ___ equals ___."],["Tự nói phép cộng và câu trả lời: There are ___ altogether.","Nêu được một lý do với because."]]},
+"bang-nhan-2-5":{m:["Viết đúng phép nhân cho các nhóm bằng nhau.","Nói được vì sao bài toán dùng phép nhân."],
+ e:[["Chỉ đúng thẻ multiply, times, product khi nghe."],["Hỏi và đáp được: What is ___ times ___?"],["Nói được một quy luật: The products end in ___.","Nói được cách tìm ra đáp án bằng một câu tiếng Anh."]]},
+"chia-du":{m:["Tìm đúng thương, số dư và thử lại được.","Giải thích được vì sao số dư bé hơn số chia."],
+ e:[["Chỉ đúng thẻ dividend, divisor, quotient, remainder khi nghe."],["Nói được: The quotient is ___ and the remainder is ___."],["Nói được số dư và lý do bằng một câu có because.","Hỏi hoặc nhận xét được bài của nhóm khác bằng tiếng Anh."]]},
+"cac-loai-goc":{m:["Gọi đúng tên bốn loại góc.","Đo góc lệch không quá 2° và giải thích được vì sao là góc nhọn hay góc tù."],
+ e:[["Chỉ đúng góc khi nghe acute, right, obtuse, straight."],["Nói được: The angle is ___ degrees."],["Nói được lý do xếp loại: It is ___ because ___.","Đồng ý hoặc không đồng ý với bạn bằng một câu tiếng Anh."]]},
+"phan-tram":{m:["Tính đúng 10%, 25%, 50% của một số.","Giải thích được cách tính của mình."],
+ e:[["Đọc đúng ba số phần trăm, ví dụ twenty-five percent."],["Nói được: ___ percent of ___ is ___."],["Nói được cách tính: I calculated it by ___.","So sánh được hai cách làm bằng tiếng Anh."]]}
 };
 Object.keys(LFLOW).forEach(id=>{
   const L=LESSONS.find(x=>x.id===id);
   LFLOW[id].forEach((steps,lv)=>{
     L.flows=L.flows||[];
     L.flows[lv]=steps;
-    steps.forEach((s,si)=>{
+    let kk=0;
+    steps.forEach(s=>{
+      const si=s.add?"w":kk++; /* bước thêm sau dùng mã riêng, giữ nguyên mã câu đã lưu */
       s.sayIds=s.say.map((r,n)=>{const i="lf"+id+lv+"_"+si+"_"+n;PH[i]=mkPh(i,"t","lesson",r[0],r[1],r[2]);return i;});
       s.stuIds=s.stu.map((r,n)=>{const i="lg"+id+lv+"_"+si+"_"+n;PH[i]=mkPh(i,"s","lesson",r[0],r[1],r[2]);return i;});
       s.probIds=(s.probs||[]).map((r,n)=>{const i="lq"+id+lv+"_"+si+"_"+n;RDR[i]={id:i,sym:r[0],en:r[1],vi:r[2],g:L.g,frame:rdFrame(r[1])};return i;});
@@ -2282,7 +2314,7 @@ function todayCard(tch){
 function home(){
   const r=S.role;
   const g=[[T("Chọn vai trò","Choose a role"),T("Giáo viên hoặc học sinh.","Teacher or student.")],
-    [T("Học và dạy","Learn and teach"),T("Từ điển, Bài học, Luyện tập ở thanh dưới.","Dictionary, Lessons, Practice in the bar below.")],
+    [T("Học và dạy","Learn and teach"),T("Mở Từ điển, Bài học hoặc Luyện tập trên thanh menu.","Open Dictionary, Lessons or Practice in the menu bar.")],
     [T("Chọn mức","Pick a level"),T("Ba mức theo lượng tiếng Anh dùng khi học Toán.","Three levels by how much English is used.")]];
   let h='<div class="stack home1">';
   h+='<section class="hero3"><img src="'+IMG.hero3+'" alt=""><div class="h3t"><h1>'+T("Toán Song ngữ","Bilingual Maths")+'</h1><span class="rb">'+T("Kết nối ngôn ngữ – Khám phá Toán học","Connect languages – Explore maths")+'</span><p>'+T("Học Toán bằng tiếng Anh theo mô hình <b>CLIL</b>: nội dung Toán đi trước, tiếng Anh phục vụ nội dung.","Learn maths in English the <b>CLIL</b> way: maths content first, English in its service.")+'</p></div></section>';
@@ -2303,7 +2335,8 @@ const WP_DATA=[
  "[Tên] có [số] [vật]. [Bạn ấy] được thêm [số] [vật] nữa. Bây giờ [bạn ấy] có bao nhiêu [vật]?",
  "[number] plus [number] equals [number]. So [Name] has [number] [things] now.",
  "[số] cộng [số] bằng [số]. Vậy bây giờ [Tên] có [số] [vật].",
- [["Lan has 5 apples. She gets 3 more apples. How many apples does she have now?","Lan có 5 quả táo. Bạn được thêm 3 quả táo nữa. Bây giờ bạn có bao nhiêu quả táo?","5 + 3 = 8","Five plus three equals eight. So Lan has eight apples now.","5 cộng 3 bằng 8. Vậy bây giờ Lan có 8 quả táo."]]],
+ [["Lan has 5 apples. She gets 3 more apples. How many apples does she have now?","Lan có 5 quả táo. Bạn được thêm 3 quả táo nữa. Bây giờ bạn có bao nhiêu quả táo?","5 + 3 = 8","Five plus three equals eight. So Lan has eight apples now.","5 cộng 3 bằng 8. Vậy bây giờ Lan có 8 quả táo."],
+  ["Hoa has 4 star lanterns. She makes 2 more star lanterns for the Mid-Autumn Festival. How many star lanterns does she have now?","Hoa có 4 chiếc đèn ông sao. Bạn làm thêm 2 chiếc nữa để đón Trung thu. Bây giờ bạn có bao nhiêu chiếc đèn ông sao?","4 + 2 = 6","Four plus two equals six. So Hoa has six star lanterns now.","4 cộng 2 bằng 6. Vậy bây giờ Hoa có 6 chiếc đèn ông sao."]]],
 [1,["Bớt đi","Taking away"],["trừ","subtract"],
  "[Name] has [number] [things]. [He/She] gives away [number]. How many [things] are left?",
  "[Tên] có [số] [vật]. [Bạn ấy] cho đi [số]. Còn lại bao nhiêu [vật]?",
@@ -2333,13 +2366,15 @@ const WP_DATA=[
  "Có [số] [đồ đựng]. Mỗi [đồ đựng] có [số] [vật]. Có tất cả bao nhiêu [vật]?",
  "[number] times [number] equals [number]. So there are [number] [things] in all.",
  "[số] nhân [số] bằng [số]. Vậy có tất cả [số] [vật].",
- [["There are 4 boxes. Each box has 6 pencils. How many pencils are there in all?","Có 4 cái hộp. Mỗi hộp có 6 cây bút chì. Có tất cả bao nhiêu cây bút chì?","4 × 6 = 24","Four times six equals twenty-four. So there are twenty-four pencils in all.","4 nhân 6 bằng 24. Vậy có tất cả 24 cây bút chì."]]],
+ [["There are 4 boxes. Each box has 6 pencils. How many pencils are there in all?","Có 4 cái hộp. Mỗi hộp có 6 cây bút chì. Có tất cả bao nhiêu cây bút chì?","4 × 6 = 24","Four times six equals twenty-four. So there are twenty-four pencils in all.","4 nhân 6 bằng 24. Vậy có tất cả 24 cây bút chì."],
+  ["Grandma makes banh chung for Tet. There are 5 stacks. Each stack has 2 cakes. How many cakes are there in all?","Bà gói bánh chưng ngày Tết. Có 5 chồng. Mỗi chồng có 2 chiếc bánh. Có tất cả bao nhiêu chiếc bánh?","5 × 2 = 10","Five times two equals ten. So there are ten cakes in all.","5 nhân 2 bằng 10. Vậy có tất cả 10 chiếc bánh."]]],
 [3,["Chia đều","Sharing equally"],["chia","divide"],
  "[Name] has [number] [things]. [He/She] shares them equally among [number] [people]. How many [things] does each [person] get?",
  "[Tên] có [số] [vật]. [Bạn ấy] chia đều cho [số] [người]. Mỗi [người] được bao nhiêu [vật]?",
  "[number] divided by [number] equals [number]. So each [person] gets [number] [things].",
  "[số] chia [số] bằng [số]. Vậy mỗi [người] được [số] [vật].",
- [["Mai has 20 sweets. She shares them equally among 4 friends. How many sweets does each friend get?","Mai có 20 cái kẹo. Bạn chia đều cho 4 người bạn. Mỗi bạn được bao nhiêu cái kẹo?","20 : 4 = 5","Twenty divided by four equals five. So each friend gets five sweets.","20 chia 4 bằng 5. Vậy mỗi bạn được 5 cái kẹo."]]],
+ [["Mai has 20 sweets. She shares them equally among 4 friends. How many sweets does each friend get?","Mai có 20 cái kẹo. Bạn chia đều cho 4 người bạn. Mỗi bạn được bao nhiêu cái kẹo?","20 : 4 = 5","Twenty divided by four equals five. So each friend gets five sweets.","20 chia 4 bằng 5. Vậy mỗi bạn được 5 cái kẹo."],
+  ["A seller at the village market shares 24 mangoes equally among 6 baskets. How many mangoes does each basket get?","Cô bán hàng ở chợ quê chia đều 24 quả xoài vào 6 giỏ. Mỗi giỏ được bao nhiêu quả xoài?","24 : 6 = 4","Twenty-four divided by six equals four. So each basket gets four mangoes.","24 chia 6 bằng 4. Vậy mỗi giỏ được 4 quả xoài."]]],
 [3,["Chia có dư","Division with remainder"],["chia","divide"],
  "[number] [things] are put into groups of [number]. How many groups are there, and how many [things] are left over?",
  "Có [số] [vật] xếp thành các nhóm, mỗi nhóm [số]. Có bao nhiêu nhóm và còn thừa bao nhiêu [vật]?",
@@ -2383,7 +2418,8 @@ const WP_DATA=[
  "Một lớp có [số] học sinh. [Số] phần trăm trong số đó là [nhóm]. Có bao nhiêu học sinh là [nhóm]?",
  "[number] percent of [number] is [number]. So [number] students are [group].",
  "[Số] phần trăm của [số] là [số]. Vậy có [số] học sinh là [nhóm].",
- [["A class has 40 students. 25 percent of them are boys. How many students are boys?","Một lớp có 40 học sinh. 25 phần trăm trong số đó là nam. Có bao nhiêu học sinh nam?","25% của 40 = 10","Twenty-five percent of forty is ten. So ten students are boys.","25 phần trăm của 40 là 10. Vậy có 10 học sinh nam."]]],
+ [["A class has 40 students. 25 percent of them are boys. How many students are boys?","Một lớp có 40 học sinh. 25 phần trăm trong số đó là nam. Có bao nhiêu học sinh nam?","25% của 40 = 10","Twenty-five percent of forty is ten. So ten students are boys.","25 phần trăm của 40 là 10. Vậy có 10 học sinh nam."],
+  ["A Tet flower market has 60 trees. 50 percent of them are peach trees. How many peach trees are there?","Chợ hoa Tết có 60 cây hoa. 50 phần trăm trong số đó là cây đào. Có bao nhiêu cây đào?","50% của 60 = 30","Fifty percent of sixty is thirty. So there are thirty peach trees.","50 phần trăm của 60 là 30. Vậy có 30 cây đào."]]],
 [5,["Vận tốc","Speed"],["chia","divide"],
  "A [vehicle] travels [number] kilometres in [number] hours. What is its speed?",
  "Một [phương tiện] đi được [số] ki-lô-mét trong [số] giờ. Vận tốc của nó là bao nhiêu?",
@@ -2469,12 +2505,12 @@ const WP_DATA=[
  "[số] cộng [số] bằng [số]. Vậy sinh nhật là ngày [số] tháng [số].",
  [["Today is the fourth of June. Hong's birthday is in eight days. What is the date of her birthday?","Hôm nay là ngày 4 tháng 6. Sinh nhật của Hồng sau 8 ngày nữa. Sinh nhật của Hồng là ngày bao nhiêu?","4 + 8 = 12","Four plus eight equals twelve. So her birthday is on the twelfth of June.","4 cộng 8 bằng 12. Vậy sinh nhật của Hồng là ngày 12 tháng 6."]]],
 [2,["Buổi trong ngày","Parts of the day"],["so sánh","compare"],
- "[Name] does [something] at [number] o'clock. Is that in the morning, the afternoon, the evening or at night?",
+ "[Name] does [something] at [time]. Is that in the morning, the afternoon, the evening or at night?",
  "[Tên] làm [việc] lúc [số] giờ. Đó là buổi sáng, chiều, tối hay đêm?",
- "[number] o'clock is [number] a.m. or p.m. So it is in the [part of the day].",
+ "[time] is [number] a.m. or p.m. So it is in the [part of the day].",
  "[Số] giờ là [số] giờ sáng hoặc chiều. Vậy đó là buổi [buổi].",
- [["Mum gets home at eighteen o'clock. Is that in the morning, the afternoon, the evening or at night?","Mẹ về nhà lúc 18 giờ. Đó là buổi sáng, chiều, tối hay đêm?","18 giờ = 6 giờ chiều","Eighteen o'clock is six p.m. So it is in the evening.","18 giờ là 6 giờ chiều. Vậy đó là buổi tối."],
-  ["Dad goes to bed at twenty-two o'clock. Is that in the evening or at night?","Bố đi ngủ lúc 22 giờ. Đó là buổi tối hay đêm?","22 giờ = 10 giờ đêm","Twenty-two o'clock is ten p.m. So it is at night.","22 giờ là 10 giờ đêm. Vậy đó là ban đêm."]]],
+ [["Mum gets home at 19:00. Is that in the morning, the afternoon, the evening or at night?","Mẹ về nhà lúc 19 giờ. Đó là buổi sáng, chiều, tối hay đêm?","19 giờ = 7 giờ tối","19:00 is seven p.m. So it is in the evening.","19 giờ là 7 giờ tối. Vậy đó là buổi tối."],
+  ["Dad goes to bed at 22:00. Is that in the evening or at night?","Bố đi ngủ lúc 22 giờ. Đó là buổi tối hay đêm?","22 giờ = 10 giờ đêm","22:00 is ten p.m. So it is at night.","22 giờ là 10 giờ đêm. Vậy đó là ban đêm."]]],
 [2,["Mất bao nhiêu giờ","How long does it take"],["trừ","subtract"],
  "[Name] leaves at [number] o'clock and arrives at [number] o'clock. How long does the trip take?",
  "[Tên] đi lúc [số] giờ và đến nơi lúc [số] giờ. Chuyến đi mất bao lâu?",
@@ -3858,12 +3894,16 @@ function filterTerms(){
   if(S.topic!=="all")l=l.filter(t=>t.topic===S.topic);
   return l;
 }
+/* mỗi lần hiện 30 thẻ, bấm "Xem thêm" để hiện tiếp; đổi lớp, chủ đề hoặc từ khóa thì về 30 thẻ đầu */
+const DICT_N=30;let dictKey="",dictMax=DICT_N;
 function dictList(){
   const q=S.q.trim(),empty='<div class="empty">'+T("Không tìm thấy thuật ngữ phù hợp. Thử đổi từ khóa.","No matching term. Try another keyword.")+'</div>';
-  if(!q){const l=filterTerms();return l.length?l.map(t=>cardHTML(t.id)).join(""):empty;}
-  const r=termSearch(q);
-  const body=r.groups.map(x=>grpCard(x.id)).join("")+r.terms.map(t=>cardHTML(t.id)).join("");
-  return body?(S.grade!==0?'<p class="fvh">'+T("Đang tìm trong mọi lớp.","Searching all grades.")+'</p>':'')+body:empty;
+  const key=[S.grade,S.topic,q].join("|");if(key!==dictKey){dictKey=key;dictMax=DICT_N;}
+  const r=q?termSearch(q):{groups:[],terms:filterTerms()},left=r.terms.length-dictMax;
+  const body=r.groups.map(x=>grpCard(x.id)).join("")+r.terms.slice(0,dictMax).map(t=>cardHTML(t.id)).join("");
+  if(!body)return empty;
+  return (q&&S.grade!==0?'<p class="fvh">'+T("Đang tìm trong mọi lớp.","Searching all grades.")+'</p>':'')+body
+   +(left>0?'<button class="btn" data-a="dmore">'+T("Xem thêm "+Math.min(DICT_N,left)+" từ (còn "+left+")","Show "+Math.min(DICT_N,left)+" more ("+left+" left)")+'</button>':'');
 }
 function look(){
   const tabs='<div class="chips">'+chip("ltab","t",T("Thuật ngữ","Terms"),S.lookTab==="t")+chip("ltab","r",T("Đọc ký hiệu","Reading maths"),S.lookTab==="r")+chip("ltab","w",T("Bài toán đố","Word problems"),S.lookTab==="w")+chip("ltab","g",T("Nhóm từ","Word groups"),S.lookTab==="g")+'</div>';
@@ -4106,7 +4146,11 @@ function initPrac(){
   if(S.qs&&S.qs.k==="test")S.qs=null;
   S.rp=null;S.qz={cur:null,score:0,n:0};S.ty={cur:null,score:0,n:0,hint:false,res:null,val:""};S.sh.i=0;if(S.qa)qaInit();
 }
+/* các từ cùng nghĩa hoặc gần nghĩa: không đặt chung trong một câu hỏi */
+const SAME=["add|plus|addition","subtract|minus|take away|subtraction","multiply|times|multiplication","divide|division|share equally","operation|number sentence","side|edge","vertex|corner","angle|corner","scales|balance","profit|interest","pattern|rule|sequence","correct|true","incorrect|false|mistake","sum|total|altogether","average|mean","calculate|work out|solve","ones|unit","percent|percentage","order|put in order","duration|elapsed time|time","decimal part|decimal place","record|write","day|date"].map(x=>x.split("|"));
+const sameAs=(a,b)=>a.vi===b.vi||SAME.some(g=>g.indexOf(a.en)>=0&&g.indexOf(b.en)>=0);
 function mkOptions(correct,labelFn,list){
+  list=list.filter(x=>x.id===correct.id||!sameAs(x,correct));
   if(S.grade>0){
     const ok=list.filter(x=>x.id===correct.id||!x.g||x.g<=S.grade);
     if(new Set(ok.map(labelFn)).size>=4)list=ok;
@@ -4292,6 +4336,10 @@ function lessonDetail(L){
      +(s.probIds.length?'<p class="sublbl">'+T("Bài tập","Exercises")+'</p><div class="list">'+s.probIds.map(cardHTML).join("")+'</div>':'')
      +(s.prod?'<p class="sublbl">'+T("Sản phẩm của học sinh","Student product")+'</p><p class="task prod">'+esc(s.prod)+'</p>':'')+'<button class="btn" data-a="pres" data-v="step:'+L.id+':'+(lv-1)+':'+si+'">'+ic("expand")+' '+T("Trình chiếu bước này","Present this step")+'</button></section>';
   });
+  const cr=LCRIT[L.id];
+  if(cr)h+='<section class="card sect"><h2>'+T("Tiêu chí đánh giá","What to look for")+'</h2><p class="sublbl">'+T("Toán","Maths")+'</p><ul class="ul">'+cr.m.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'
+   +'<p class="sublbl lang">'+T("Tiếng Anh, mức ","English, level ")+lv+'</p><ul class="ul">'+cr.e[lv-1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'
+   +'<p class="sub" style="font-size:.86rem;margin:0">'+T("Đánh giá riêng hai phần. Em hiểu Toán nhưng nói bằng tiếng Việt thì vẫn đạt phần Toán.","Judge the two separately. A child who explains the maths in Vietnamese still meets the maths goal.")+'</p></section>';
   h+='<button class="btn '+(S.taught[L.id]?'':'pri')+'" data-a="taught" data-v="'+L.id+'">'+(S.taught[L.id]?T("Bỏ đánh dấu đã dạy","Unmark as taught"):T("Đánh dấu đã dạy","Mark as taught"))+'</button></div>';
   return h;
 }
@@ -4914,7 +4962,7 @@ function mine(){
      +st(T("Đã lưu","Saved"),Object.keys(S.favs).length)
      +st(T("Câu nói đạt","Phrases spoken OK"),Object.values(spMap()).filter(x=>x.ok>0).length)
      +(tch?st(T("Bài đã dạy","Lessons taught"),LSHOW.filter(l=>S.taught[l.id]).length,LSHOW.length):st(T("Bài tự học xong","Self-study done"),store.get("sdone",0)))
-     +st(T("Bài toán đúng","Word problems right"),store.get("wpst",{}).ok||0,store.get("wpst",{}).n||0)+st(T("Giải thích tiếng Anh đạt","English explanations OK"),store.get("wpst",{}).eok||0,store.get("wpst",{}).en||0)+st(T("Điểm cao: từ vựng","Best: vocabulary"),S.best.v)+st(T("Điểm cao: Toán","Best: maths"),S.best.m)+'</div>'
+     +st(T("Bài toán đúng","Word problems right"),store.get("wpst",{}).ok||0,store.get("wpst",{}).n||0)+st(T("Giải thích tiếng Anh đạt","English explanations OK"),store.get("wpst",{}).eok||0,store.get("wpst",{}).en||0)+st(T("Điểm cao: từ vựng","Best: vocabulary"),S.best.v)+'</div>'
      +'<section class="card stack"><h3 style="font-size:1.05rem;margin:0">'+T("Kiểm tra nhanh","Quick tests")+'</h3>'+(tests.length?'<ul class="tlist">'+tests.slice(0,6).map(x=>'<li><span>'+dt(x.t)+(x.g?' · '+T("Lớp ","Grade ")+x.g:'')+'</span><b class="num">'+x.s+' / '+x.n+'</b></li>').join("")+'</ul>':'<p class="sub" style="margin:0">'+T("Chưa có bài nào. Vào Luyện tập, chọn Kiểm tra nhanh.","None yet. Go to Practice and choose Quick test.")+'</p>')+'</section>'
      +(tch&&LSHOW.some(l=>S.taught[l.id])?'<section class="card stack"><h3 style="font-size:1.05rem;margin:0">'+T("Bài đã dạy","Lessons taught")+'</h3><ul class="tlist">'+LSHOW.filter(l=>S.taught[l.id]).map(l=>'<li><span>'+esc(l.title)+'</span></li>').join("")+'</ul></section>':'');
   }else{
@@ -4930,11 +4978,27 @@ function mine(){
 const WP_N=[["Lan","she"],["Nam","he"],["Mai","she"],["Minh","he"],["Hoa","she"],["Tuấn","he"]];
 const WP_O=[["flower","flowers","bông hoa"],["apple","apples","quả táo"],["sticker","stickers","hình dán"],["pencil","pencils","cây bút chì"],["marble","marbles","viên bi"],["book","books","quyển sách"],["sweet","sweets","cái kẹo"]];
 const WP_KW={"+":["plus","add","and","more","altogether","total","+"],"-":["minus","take","subtract","less","left","give","gave","-","−"],"*":["times","multipl","groups","each","×","x ","*"],"/":["divided","share","split","each","equally","÷",":","/"]};
+/* bối cảnh Việt Nam: [số ít, số nhiều, tiếng Việt, câu mở đầu Anh, câu mở đầu Việt, nơi chốn Anh, nơi chốn Việt] */
+const WP_VN=[["star lantern","star lanterns","chiếc đèn ông sao","It is the Mid-Autumn Festival.","Hôm nay là Tết Trung thu.","The school","Nhà trường"],
+ ["banh chung","banh chung","chiếc bánh chưng","Tet is coming.","Sắp đến Tết.","The village","Cả làng"],
+ ["mango","mangoes","quả xoài","It is market day in the village.","Hôm nay làng có phiên chợ.","A market stall","Một sạp hàng"],
+ ["kite","kites","con diều","It is the village kite festival.","Hôm nay làng có hội thả diều.","The festival","Ban tổ chức"],
+ ["conical hat","conical hats","chiếc nón lá","Grandma's village makes conical hats.","Làng của bà làm nón lá.","A workshop","Một xưởng"]];
+function wpVN(g,op,a,b,c){
+  const o=pick(WP_VN),P=n=>n===1?o[0]:o[1],big=g>=3,nm=pick(WP_N),N=big?o[5]:nm[0],V=big?o[6]:nm[0],He=big?"It":nm[1]==="he"?"He":"She",he=He.toLowerCase(),vs=V.replace(/^Một /,""),vh=big?vs.charAt(0).toUpperCase()+vs.slice(1):"Bạn ấy",vl=big?vs.toLowerCase():"bạn ấy",bk=o[0]==="mango"||o[0]==="banh chung",sell=big&&(o[0]==="mango"||o[0]==="conical hat");
+  let en,vi,model;
+  if(op==="+"){en=N+" has "+a+" "+P(a)+". "+He+" gets "+b+" more. How many "+o[1]+" does "+he+" have now?";vi=V+" có "+a+" "+o[2]+". "+vh+" có thêm "+b+" "+o[2]+" nữa. Bây giờ "+vl+" có bao nhiêu "+o[2]+"?";model=a+" plus "+b+" equals "+c+". So there are "+c+" "+P(c)+" now.";}
+  else if(op==="-"){en=N+" has "+a+" "+P(a)+". "+He+(sell?" sells ":" gives away ")+b+". How many "+o[1]+" are left?";vi=V+" có "+a+" "+o[2]+". "+vh+(sell?" bán ":" tặng đi ")+b+" "+o[2]+". Còn lại bao nhiêu "+o[2]+"?";model=a+" minus "+b+" equals "+c+". So "+c+" "+P(c)+(c===1?" is":" are")+" left.";}
+  else if(op==="*"){en="There are "+a+(bk?" baskets. Each basket has ":" groups. Each group has ")+b+" "+P(b)+". How many "+o[1]+" are there altogether?";vi="Có "+a+(bk?" cái giỏ. Mỗi giỏ có ":" nhóm. Mỗi nhóm có ")+b+" "+o[2]+". Có tất cả bao nhiêu "+o[2]+"?";model=a+" times "+b+" equals "+c+". There are "+c+" "+o[1]+" altogether.";}
+  else{en=N+" shares "+a+" "+o[1]+" equally among "+b+" groups. How many "+o[1]+" does each group get?";vi=V+" chia đều "+a+" "+o[2]+" cho "+b+" nhóm. Mỗi nhóm được bao nhiêu "+o[2]+"?";model=a+" divided by "+b+" equals "+c+". Each group gets "+c+" "+P(c)+".";}
+  return {en:o[3]+" "+en,vi:o[4]+" "+vi,model:model,ob:o};
+}
 function wpGen(gr){
   const R=(x,y)=>x+Math.floor(Math.random()*(y-x+1));
   const g=gr||S.grade||pick([1,2,3,4,5]);
   const op=pick(g===1?["+","-"]:g===2?["+","-","*"]:["+","-","*","/"]);
-  const nm=pick(WP_N),ob=pick(WP_O),N=nm[0],He=nm[1]==="he"?"He":"She",he=He.toLowerCase();
+  const nm=pick(WP_N),N=nm[0],He=nm[1]==="he"?"He":"She",he=He.toLowerCase();
+  let ob=pick(WP_O);
   const mx=[0,10,50,100,500,1000][g];
   const P=n=>n===1?ob[0]:ob[1];
   let a,b,c,en,vi,model;
@@ -4956,6 +5020,7 @@ function wpGen(gr){
     en=N+" shares "+a+" "+ob[1]+" equally among "+b+" friends. How many "+ob[1]+" does each friend get?";
     vi=N+" chia đều "+a+" "+ob[2]+" cho "+b+" bạn. Mỗi bạn được bao nhiêu "+ob[2]+"?";
     model=a+" divided by "+b+" equals "+c+". Each friend gets "+c+" "+ob[1]+".";}
+  if(Math.random()<.5){const v=wpVN(g,op,a,b,c);en=v.en;vi=v.vi;model=v.model;ob=v.ob;}
   const res={"+":a+b,"-":Math.abs(a-b),"*":a*b};if(a%b===0)res["/"]=a/b;
   const sym={"+":"+","-":"−","*":"×","/":":"};
   const eqOf=o=>(o==="-"&&a<b?b+" − "+a:o==="-"?a+" − "+b:a+" "+sym[o]+" "+b)+" = "+res[o];
@@ -5299,6 +5364,7 @@ const ACT={
   mweak:()=>{S.onlyWeak=true;S.onlyFav=false;S.pmode="quiz";go("prac");},
   mdel:v=>{S.custom=S.custom.filter(c=>String(c.id)!==String(v));store.set("custom",S.custom);delete S.favs["c"+v];store.set("favs",S.favs);render();},
   mreset:()=>{S.confirmReset=!S.confirmReset;render();},
+  dmore:()=>{const l=$("#list");if(!l)return;const n=dictMax;dictMax+=DICT_N;l.innerHTML=dictList();const c=l.querySelectorAll("article")[n];if(c){c.tabIndex=-1;try{c.focus({preventScroll:true});}catch(e){}}},
   mresetgo:()=>{S.weak={};S.st=null;S.qs=null;store.set("weak",{});store.set("spk",{});store.set("tests",[]);store.set("wpst",{});store.set("sdone",0);store.set("cap",{});S.used={};S.rpbest={};store.set("used",{});store.set("rpbest",{});S.known={};S.rate={};S.best={v:0,m:0};S.taught={};S.confirmReset=false;store.set("known",{});store.set("rate",{});store.set("best2",S.best);store.set("taught",{});toast(T("Đã xóa tiến độ học.","Progress cleared."));render();}
 };
 
